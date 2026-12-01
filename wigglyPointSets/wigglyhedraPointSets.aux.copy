@@ -1,0 +1,302 @@
+\relax
+\providecommand\zref@newlabel[2]{}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{BapatDeopurkarLicata}
+\citation{BapatPilaud-wigglyaligned}
+\citation{GelfandKapranovZelevinsky}
+\citation{BilleraSturmfels}
+\citation{DeLoeraRambauSantos}
+\citation{Loday}
+\citation{PilaudSantos-quotientopes}
+\citation{PilaudSantosZiegler}
+\citation{ChapotonFominZelevinsky}
+\citation{HohlwegPilaudStella}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{1}{Introduction}}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{sec:introduction@cref}{{[section][1][]1}{[1][1][]1}{}{}{}}
+\citation{PocchiolaVegter}
+\citation{RoteSantosStreinu-polytope}
+\citation{RoteSantosStreinu-pseudotriangulations}
+\citation{BapatPilaud-wigglyaligned}
+\citation{BapatPilaud-wigglyaligned}
+\citation{RoteSantosStreinu-polytope}
+\citation{GelfandKapranovZelevinsky}
+\citation{BilleraSturmfels}
+\citation{DeLoeraRambauSantos}
+\citation{BapatDeopurkarLicata}
+\@writefile{tdo}{\contentsline {todo}{\rm  It could be helpful to specify the $r$ above is an intermediate point (to me it is not clear what $R_t(\alpha )$ should be here). \\ \hfill --- N.}{2}{section*.2}\protected@file@percent }
+\pgfsyspdfmark {pgfid1}{5920357}{22194550}
+\pgfsyspdfmark {pgfid2}{3406969}{22138600}
+\pgfsyspdfmark {pgfid3}{5166692}{21983200}
+\newlabel{thm:main}{{2}{2}{}{theorem.2}{}}
+\newlabel{thm:main@cref}{{[theorem][2][]2}{[1][2][]2}{}{}{}}
+\newlabel{thm:regularLiftingVersion}{{3}{2}{}{theorem.3}{}}
+\newlabel{thm:regularLiftingVersion@cref}{{[theorem][3][]3}{[1][2][]2}{}{}{}}
+\citation{BapatPilaud}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{2}{Wiggly complex}}{3}{section.2}\protected@file@percent }
+\newlabel{sec:wigglyComplex}{{2}{3}{Wiggly complex}{section.2}{}}
+\newlabel{sec:wigglyComplex@cref}{{[section][2][]2}{[1][3][]3}{}{}{}}
+\newlabel{def:wigglySegments}{{4}{3}{}{definition.4}{}}
+\newlabel{def:wigglySegments@cref}{{[definition][4][]4}{[1][3][]3}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  later I define \textsl  {\color  {darkblue}semi-external segments}. Should these be here? \\ \hfill --- P.}{3}{section*.3}\protected@file@percent }
+\pgfsyspdfmark {pgfid6}{28560520}{21308050}
+\@writefile{tdo}{\contentsline {todo}{\rm  Yes, it would make sense. Even if we would need to recall it there anyway. \\ \hfill --- V.}{3}{section*.4}\protected@file@percent }
+\pgfsyspdfmark {pgfid11}{28560520}{21308050}
+\pgfsyspdfmark {pgfid9}{36226660}{21252100}
+\pgfsyspdfmark {pgfid10}{37986383}{21096700}
+\pgfsyspdfmark {pgfid14}{36226660}{17500966}
+\pgfsyspdfmark {pgfid15}{37986383}{17345566}
+\newlabel{def:compatible}{{5}{3}{}{definition.5}{}}
+\newlabel{def:compatible@cref}{{[definition][5][]5}{[1][3][]3}{}{}{}}
+\newlabel{def:wigglyDissection}{{6}{3}{}{definition.6}{}}
+\newlabel{def:wigglyDissection@cref}{{[definition][6][]6}{[1][3][]3}{}{}{}}
+\newlabel{def:wigglyComplex}{{7}{3}{}{definition.7}{}}
+\newlabel{def:wigglyComplex@cref}{{[definition][7][]7}{[1][3][]3}{}{}{}}
+\citation{BapatPilaud-wigglyaligned}
+\citation{PocchiolaVegter}
+\citation{RoteSantosStreinu-pseudotriangulations}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The wiggly complex\nonbreakingspace $\overline  {\mathrm  {WC}}_P$ (left) and wiggly flip graph\nonbreakingspace $\mathrm  {WFG}_P$ (right) of a point set\nonbreakingspace $P$.}}{4}{figure.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:wigglyComplexSquarre}{{1}{4}{The wiggly complex~$\reducedWigglyComplex _P$ (left) and wiggly flip graph~$\wigglyFlipGraph _P$ (right) of a point set~$P$}{figure.1}{}}
+\newlabel{fig:wigglyComplexSquarre@cref}{{[figure][1][]1}{[1][3][]4}{}{}{}}
+\newlabel{lem:minimalNonFaces}{{9}{4}{}{lemma.9}{}}
+\newlabel{lem:minimalNonFaces@cref}{{[lemma][9][]9}{[1][4][]4}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The five different types of minimal non-faces of the wiggly complex\nonbreakingspace $\mathrm  {WC}_P$. Note that there might be some additional points of\nonbreakingspace $P$ in the convex hull of each.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:minimalNonFaces1}{{2}{4}{The five different types of minimal non-faces of the wiggly complex~$\extendedWigglyComplex _P$. Note that there might be some additional points of~$P$ in the convex hull of each}{figure.2}{}}
+\newlabel{fig:minimalNonFaces1@cref}{{[figure][2][]2}{[1][4][]4}{}{}{}}
+\citation{BapatPilaud}
+\citation{RoteSantosStreinu-polytope}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\@writefile{tdo}{\contentsline {todo}{\rm  Not sure I like the name superfluous. They are not superfluous at all... \\ \hfill --- P.}{5}{section*.5}\protected@file@percent }
+\pgfsyspdfmark {pgfid16}{29392057}{41401645}
+\@writefile{tdo}{\contentsline {todo}{\rm  How about\nonbreakingspace \textsl  {\color  {darkblue}waypoints}? \\ \hfill --- AB.}{5}{section*.6}\protected@file@percent }
+\pgfsyspdfmark {pgfid21}{29392057}{41401645}
+\@writefile{tdo}{\contentsline {todo}{\rm  maybe we do not need a ``definition''. These points are already called ``intermediate'' in a couple of places \\ \hfill --- P.}{5}{section*.7}\protected@file@percent }
+\pgfsyspdfmark {pgfid26}{29392057}{41401645}
+\pgfsyspdfmark {pgfid19}{36226660}{41345695}
+\pgfsyspdfmark {pgfid20}{37986383}{41190295}
+\pgfsyspdfmark {pgfid24}{36226660}{36553551}
+\pgfsyspdfmark {pgfid25}{37986383}{36398151}
+\pgfsyspdfmark {pgfid29}{36226660}{33858559}
+\pgfsyspdfmark {pgfid30}{37986383}{33703159}
+\newlabel{thm:polytope}{{10}{5}{}{theorem.10}{}}
+\newlabel{thm:polytope@cref}{{[theorem][10][]10}{[1][5][]5}{}{}{}}
+\newlabel{prop:diagonals}{{13}{6}{}{proposition.13}{}}
+\newlabel{prop:diagonals@cref}{{[proposition][13][]13}{[1][6][]6}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces The wiggly flip graph\nonbreakingspace $\mathrm  {WFG}_P$ of a point set\nonbreakingspace $P$.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:wigglyComplexTriangle}{{3}{6}{The wiggly flip graph~$\wigglyFlipGraph _P$ of a point set~$P$}{figure.3}{}}
+\newlabel{fig:wigglyComplexTriangle@cref}{{[figure][3][]3}{[1][6][]6}{}{}{}}
+\citation{DeLoeraRambauSantos}
+\citation{DeLoeraRambauSantos}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{3}{Regular subdivisions and polytopal fans}}{7}{section.3}\protected@file@percent }
+\newlabel{sec:regularSubdivisions}{{3}{7}{Regular subdivisions and polytopal fans}{section.3}{}}
+\newlabel{sec:regularSubdivisions@cref}{{[section][3][]3}{[1][7][]7}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  the point set is $A$, not $V$. some occurences may still need change \\ \hfill --- P.}{7}{section*.8}\protected@file@percent }
+\pgfsyspdfmark {pgfid31}{20436996}{32123001}
+\@writefile{tdo}{\contentsline {todo}{\rm  different letters: liftings now use $h$ and scaling factors use $f$ \\ \hfill --- D.}{7}{section*.9}\protected@file@percent }
+\pgfsyspdfmark {pgfid36}{20436996}{32123001}
+\pgfsyspdfmark {pgfid34}{36226660}{32067051}
+\pgfsyspdfmark {pgfid35}{37986383}{31911651}
+\pgfsyspdfmark {pgfid39}{36226660}{27791629}
+\pgfsyspdfmark {pgfid40}{37986383}{27636229}
+\newlabel{def:lifting}{{16}{7}{}{definition.16}{}}
+\newlabel{def:lifting@cref}{{[definition][16][]16}{[1][7][]7}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  renamed length choice to scaling (factor) choice \\ \hfill --- D.}{7}{section*.10}\protected@file@percent }
+\pgfsyspdfmark {pgfid41}{5920357}{23323554}
+\pgfsyspdfmark {pgfid44}{36226660}{23267604}
+\pgfsyspdfmark {pgfid45}{37986383}{23112204}
+\newlabel{def:scaling-choice}{{17}{7}{}{definition.17}{}}
+\newlabel{def:scaling-choice@cref}{{[definition][17][]17}{[1][7][]7}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  I think there's some strange stuff happening in this definition - mixed notation and half sentences. Looking at the book, maybe it is missing the comment about considering the vectors as points.  \\ \hfill --- N.}{7}{section*.11}\protected@file@percent }
+\pgfsyspdfmark {pgfid46}{5920357}{17692844}
+\pgfsyspdfmark {pgfid49}{36226660}{17636894}
+\pgfsyspdfmark {pgfid50}{37986383}{17481494}
+\@writefile{tdo}{\contentsline {todo}{\rm  new lemma \\ \hfill --- D.}{7}{section*.12}\protected@file@percent }
+\pgfsyspdfmark {pgfid51}{5920357}{17692844}
+\pgfsyspdfmark {pgfid54}{36226660}{7070016}
+\pgfsyspdfmark {pgfid55}{37986383}{6914616}
+\newlabel{lemma:point-triangulation-as-vector-triangulation}{{18}{7}{\cite [Corollary 9.5.3]{DeLoeraRambauSantos}}{lemma.18}{}}
+\newlabel{lemma:point-triangulation-as-vector-triangulation@cref}{{[lemma][18][]18}{[1][7][]7}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  The book does only the case $f\equiv h \equiv 1$. \\ \hfill --- P.}{7}{section*.13}\protected@file@percent }
+\pgfsyspdfmark {pgfid56}{7972281}{13612532}
+\pgfsyspdfmark {pgfid59}{36226660}{5342485}
+\pgfsyspdfmark {pgfid60}{37986383}{5187085}
+\@writefile{tdo}{\contentsline {todo}{Dilation version of the theorem \hfill --- D.}{8}{section*.14}\protected@file@percent }
+\pgfsyspdfmark {pgfid61}{19816814}{27257171}
+\@writefile{tdo}{\contentsline {todo}{In fact, the version we use in the rigidity configuration is (I think) the **height** version. What was important form the previous discussion is showing that "regular subdivision" = "polytopal fan" \hfill --- PS.}{8}{section*.15}\protected@file@percent }
+\pgfsyspdfmark {pgfid62}{19816814}{26158441}
+\newlabel{thm:regularDilationVersion}{{19}{8}{}{theorem.19}{}}
+\newlabel{thm:regularDilationVersion@cref}{{[theorem][19][]19}{[1][8][]8}{}{}{}}
+\citation{RoteSantosStreinu-polytope}
+\citation{GraverServatiusServatius}
+\citation{Jordan-rigidity}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{4}{Classical rigidity}}{9}{section.4}\protected@file@percent }
+\newlabel{sec:rigidity}{{4}{9}{Classical rigidity}{section.4}{}}
+\newlabel{sec:rigidity@cref}{{[section][4][]4}{[1][9][]9}{}{}{}}
+\citation{GraverServatiusServatius}
+\citation{Jordan-rigidity}
+\@writefile{tdo}{\contentsline {todo}{\rm  ``stress in equilibrium'' is not used in literature and may confilct with ``equilibrium loads'' \\ \hfill --- P.}{10}{section*.16}\protected@file@percent }
+\pgfsyspdfmark {pgfid63}{30927778}{34690475}
+\pgfsyspdfmark {pgfid64}{3406969}{34634525}
+\pgfsyspdfmark {pgfid65}{5166692}{34479125}
+\newlabel{lem:affineDependenceGivesEquilibriumStress}{{20}{10}{}{lemma.20}{}}
+\newlabel{lem:affineDependenceGivesEquilibriumStress@cref}{{[lemma][20][]20}{[1][10][]10}{}{}{}}
+\newlabel{coro:selfStressWyeCross}{{21}{10}{}{corollary.21}{}}
+\newlabel{coro:selfStressWyeCross@cref}{{[corollary][21][]21}{[1][10][]10}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  I would use $\operatorname  {Comp}(P)$. \\ \hfill --- V.}{11}{section*.17}\protected@file@percent }
+\pgfsyspdfmark {pgfid68}{28263096}{38399177}
+\@writefile{tdo}{\contentsline {todo}{\rm  Done \\ \hfill --- P.}{11}{section*.18}\protected@file@percent }
+\pgfsyspdfmark {pgfid73}{28263096}{38399177}
+\pgfsyspdfmark {pgfid71}{36226660}{38343227}
+\pgfsyspdfmark {pgfid72}{37986383}{38187827}
+\pgfsyspdfmark {pgfid76}{36226660}{36164957}
+\pgfsyspdfmark {pgfid77}{37986383}{36009557}
+\newlabel{lem:equil_cone}{{22}{11}{}{lemma.22}{}}
+\newlabel{lem:equil_cone@cref}{{[lemma][22][]22}{[1][11][]11}{}{}{}}
+\newlabel{rem:trident_example}{{23}{11}{}{remark.23}{}}
+\newlabel{rem:trident_example@cref}{{[remark][23][]23}{[1][11][]11}{}{}{}}
+\newlabel{foot:matroid}{{4}{11}{}{Hfootnote.4}{}}
+\newlabel{foot:matroid@cref}{{[footnote][4][]4}{[1][10][]11}{}{}{}}
+\citation{RoteSantosStreinu-polytope}
+\citation{RoteSantosStreinu-polytope}
+\citation{OrdenSantos}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The graph $G$ in the proof of Lemma\nonbreakingspace \ref {lem:equil_cone}. Colors blue and red indicate the signs of coefficients in its unique self-stress}}{12}{figure.4}\protected@file@percent }
+\newlabel{fig:octagon}{{4}{12}{The graph $G$ in the proof of Lemma~\ref {lem:equil_cone}. Colors blue and red indicate the signs of coefficients in its unique self-stress}{figure.4}{}}
+\newlabel{fig:octagon@cref}{{[figure][4][]4}{[1][11][]12}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{5}{Wiggly rigidity}}{12}{section.5}\protected@file@percent }
+\newlabel{sec:wigglyRigidity}{{5}{12}{Wiggly rigidity}{section.5}{}}
+\newlabel{sec:wigglyRigidity@cref}{{[section][5][]5}{[1][12][]12}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  I think this paragraph should not be here, but in the (as yet unwritten) intro to the paper \\ \hfill --- P.}{12}{section*.19}\protected@file@percent }
+\pgfsyspdfmark {pgfid78}{5920357}{24277118}
+\pgfsyspdfmark {pgfid79}{3406969}{24221168}
+\pgfsyspdfmark {pgfid80}{5166692}{24065768}
+\newlabel{def:lrv}{{24}{12}{}{definition.24}{}}
+\newlabel{def:lrv@cref}{{[definition][24][]24}{[1][12][]12}{}{}{}}
+\newlabel{def:trv}{{25}{12}{}{definition.25}{}}
+\newlabel{def:trv@cref}{{[definition][25][]25}{[1][12][]12}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  should we say here that \({\boldsymbol  {\rm  R}}^\epsilon (\arc )\) is a load in equilibrium? \\ \hfill --- V.}{13}{section*.20}\protected@file@percent }
+\pgfsyspdfmark {pgfid83}{24235761}{39986944}
+\@writefile{tdo}{\contentsline {todo}{\rm  This is\nonbreakingspace \cref  {lemma:kernel} \\ \hfill --- P.}{13}{section*.21}\protected@file@percent }
+\pgfsyspdfmark {pgfid88}{24235761}{39986944}
+\pgfsyspdfmark {pgfid86}{36226660}{39930994}
+\pgfsyspdfmark {pgfid87}{37986383}{39775594}
+\pgfsyspdfmark {pgfid91}{36226660}{36179860}
+\pgfsyspdfmark {pgfid92}{37986383}{36024460}
+\@writefile{tdo}{\contentsline {todo}{\rm  PICTURE? \\ \hfill --- P.}{13}{section*.22}\protected@file@percent }
+\pgfsyspdfmark {pgfid93}{10656883}{35226936}
+\pgfsyspdfmark {pgfid96}{36226660}{33842208}
+\pgfsyspdfmark {pgfid97}{37986383}{33686808}
+\newlabel{rem:barycentric}{{26}{13}{}{remark.26}{}}
+\newlabel{rem:barycentric@cref}{{[remark][26][]26}{[1][13][]13}{}{}{}}
+\newlabel{lemma:kernel}{{27}{13}{}{lemma.27}{}}
+\newlabel{lemma:kernel@cref}{{[lemma][27][]27}{[1][13][]13}{}{}{}}
+\newlabel{lema:partial_rigidity}{{28}{13}{}{lemma.28}{}}
+\newlabel{lema:partial_rigidity@cref}{{[lemma][28][]28}{[1][13][]13}{}{}{}}
+\newlabel{def:rm}{{29}{13}{}{definition.29}{}}
+\newlabel{def:rm@cref}{{[definition][29][]29}{[1][13][]13}{}{}{}}
+\newlabel{prop:kernel}{{30}{14}{}{proposition.30}{}}
+\newlabel{prop:kernel@cref}{{[proposition][30][]30}{[1][13][]14}{}{}{}}
+\newlabel{lem:equil_cone_epsilon}{{31}{14}{}{lemma.31}{}}
+\newlabel{lem:equil_cone_epsilon@cref}{{[lemma][31][]31}{[1][14][]14}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  should this be $-E(P)$? \\ \hfill --- N.}{14}{section*.23}\protected@file@percent }
+\pgfsyspdfmark {pgfid98}{12384268}{18337662}
+\pgfsyspdfmark {pgfid99}{3406969}{18281712}
+\pgfsyspdfmark {pgfid100}{5166692}{18126312}
+\newlabel{lemma:spanning}{{32}{14}{}{lemma.32}{}}
+\newlabel{lemma:spanning@cref}{{[lemma][32][]32}{[1][14][]14}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  does this need a proof? \\ \hfill --- P.}{14}{section*.24}\protected@file@percent }
+\pgfsyspdfmark {pgfid103}{9381448}{15089621}
+\pgfsyspdfmark {pgfid104}{3406969}{15033671}
+\pgfsyspdfmark {pgfid105}{5166692}{14878271}
+\@writefile{tdo}{\contentsline {todo}{\rm   I here define \textsl  {\color  {darkblue}semi-external arcs} \\ \hfill --- P.}{14}{section*.25}\protected@file@percent }
+\pgfsyspdfmark {pgfid108}{15653709}{7364345}
+\pgfsyspdfmark {pgfid109}{3406969}{7308395}
+\pgfsyspdfmark {pgfid110}{5166692}{7152995}
+\newlabel{coro:equil_cone_epsilon}{{33}{14}{}{corollary.33}{}}
+\newlabel{coro:equil_cone_epsilon@cref}{{[corollary][33][]33}{[1][14][]14}{}{}{}}
+\newlabel{thm:wigglyFan}{{34}{15}{}{theorem.34}{}}
+\newlabel{thm:wigglyFan@cref}{{[theorem][34][]34}{[1][15][]15}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  Add here the polytopal realization, either with explicit height function, or saying that it exists. \\ \hfill --- V.}{15}{section*.26}\protected@file@percent }
+\pgfsyspdfmark {pgfid113}{5920357}{34678967}
+\pgfsyspdfmark {pgfid116}{36226660}{34623017}
+\pgfsyspdfmark {pgfid117}{37986383}{34467617}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{6}{A self-stress for each minimal non-face in the wiggly complex}}{15}{section.6}\protected@file@percent }
+\newlabel{sec:circuit}{{6}{15}{A self-stress for each minimal non-face in the wiggly complex}{section.6}{}}
+\newlabel{sec:circuit@cref}{{[section][6][]6}{[1][15][]15}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces The self-stresses in the five types of minimal non-face of the wiggly complex\nonbreakingspace $\mathrm  {WC}_P$, presented in\nonbreakingspace \cref  {fig:minimalNonFaces1}. Red and blue edges in the picture indicate edges that get negative and positive coefficients, respectively. In the double-U and trident some blue edges are dashed, indicating that they may get a zero, instead of positive, coefficient. }}{15}{figure.5}\protected@file@percent }
+\newlabel{fig:minimalNonFaces2}{{5}{15}{The self-stresses in the five types of minimal non-face of the wiggly complex~$\extendedWigglyComplex _P$, presented in~\cref {fig:minimalNonFaces1}. Red and blue edges in the picture indicate edges that get negative and positive coefficients, respectively. In the double-U and trident some blue edges are dashed, indicating that they may get a zero, instead of positive, coefficient}{figure.5}{}}
+\newlabel{fig:minimalNonFaces2@cref}{{[figure][5][]5}{[1][15][]15}{}{}{}}
+\newlabel{prop:fundamentalDependence}{{35}{15}{}{proposition.35}{}}
+\newlabel{prop:fundamentalDependence@cref}{{[proposition][35][]35}{[1][15][]15}{}{}{}}
+\newlabel{eq:doubleU}{{1}{16}{A self-stress for each minimal non-face in the wiggly complex}{equation.1}{}}
+\newlabel{eq:doubleU@cref}{{[equation][1][]1}{[1][16][]16}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The linear dependence\nonbreakingspace \eqref  {eq:doubleU} of \cref  {prop:fundamentalDependence} for a double-U, assuming $\lambda \ge \mu $.}}{17}{table.1}\protected@file@percent }
+\newlabel{table:double-U}{{1}{17}{The linear dependence~\eqref {eq:doubleU} of \cref {prop:fundamentalDependence} for a double-U, assuming $\lambda \ge \mu $}{table.1}{}}
+\newlabel{table:double-U@cref}{{[table][1][]1}{[1][16][]17}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces The linear dependence ${\boldsymbol  {\rm  R}}_4$ of \cref  {prop:fundamentalDependence} for a trident, assuming $\mu > \lambda $. The signs of the coefficients are as shown whenever $\epsilon >0$ satisfies $|(1-\lambda ) \mu \epsilon | <\nu $. }}{18}{table.2}\protected@file@percent }
+\newlabel{table:trident}{{2}{18}{The linear dependence $\Rvector _4$ of \cref {prop:fundamentalDependence} for a trident, assuming $\mu > \lambda $. The signs of the coefficients are as shown whenever $\epsilon >0$ satisfies $|(1-\lambda ) \mu \epsilon | <\nu $}{table.2}{}}
+\newlabel{table:trident@cref}{{[table][2][]2}{[1][18][]18}{}{}{}}
+\newlabel{coro:fgeneralDependence}{{36}{18}{}{corollary.36}{}}
+\newlabel{coro:fgeneralDependence@cref}{{[corollary][36][]36}{[1][18][]18}{}{}{}}
+\@writefile{tdo}{\contentsline {todo}{\rm  I made this statement quite explicit since the construction of the height function needs to assume that the linear dependence for each nonface $F$ is an $\epsilon $ perturbation of the one from\nonbreakingspace \cref  {prop:fundamentalDependence} \\ \hfill --- P.}{18}{section*.27}\protected@file@percent }
+\pgfsyspdfmark {pgfid118}{10007012}{5369033}
+\pgfsyspdfmark {pgfid119}{3406969}{5313083}
+\pgfsyspdfmark {pgfid120}{5166692}{5157683}
+\citation{RoteSantosStreinu-polytope}
+\citation{BapatDeopurkarLicata}
+\citation{BapatPilaud-wigglyaligned}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\citation{BapatDeopurkarLicata}
+\@writefile{tdo}{\contentsline {todo}{\rm  Add a remark that there would be another possible realization of the wigglyhedron using iterative face truncations of pseudotriangulation polytopes, by deformation of the point set from general position. Thanks Spencer! \\ \hfill --- V.}{20}{section*.28}\protected@file@percent }
+\pgfsyspdfmark {pgfid123}{5920357}{42134804}
+\pgfsyspdfmark {pgfid124}{3406969}{42078854}
+\pgfsyspdfmark {pgfid125}{5166692}{41923454}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{7}{A suitable height function}}{20}{section.7}\protected@file@percent }
+\newlabel{sec:heightFunction}{{7}{20}{A suitable height function}{section.7}{}}
+\newlabel{sec:heightFunction@cref}{{[section][7][]7}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{8}{Categorical interpretation and further questions}}{20}{section.8}\protected@file@percent }
+\newlabel{sec:repth}{{8}{20}{Categorical interpretation and further questions}{section.8}{}}
+\newlabel{sec:repth@cref}{{[section][8][]8}{[1][20][]20}{}{}{}}
+\bibstyle{alpha}
+\bibdata{wigglyhedra}
+\bibcite{BapatDeopurkarLicata}{BDL25}
+\bibcite{BapatPilaud}{BP24}
+\bibcite{BapatPilaud-wigglyaligned}{BP25}
+\bibcite{BilleraSturmfels}{BS92}
+\bibcite{ChapotonFominZelevinsky}{CFZ02}
+\bibcite{DeLoeraRambauSantos}{DRS10}
+\bibcite{GelfandKapranovZelevinsky}{GKZ08}
+\bibcite{GraverServatiusServatius}{GSS93}
+\bibcite{HohlwegPilaudStella}{HPS18}
+\bibcite{Jordan-rigidity}{Jor16}
+\bibcite{Loday}{Lod04}
+\bibcite{OrdenSantos}{OS05}
+\bibcite{PilaudSantos-quotientopes}{PS19}
+\bibcite{PilaudSantosZiegler}{PSZ23}
+\bibcite{PocchiolaVegter}{PV96}
+\bibcite{RoteSantosStreinu-polytope}{RSS03}
+\bibcite{RoteSantosStreinu-pseudotriangulations}{RSS08}
+\newlabel{tocindent-1}{0pt}
+\newlabel{tocindent0}{12.7699pt}
+\newlabel{tocindent1}{17.7699pt}
+\newlabel{tocindent2}{0pt}
+\newlabel{tocindent3}{0pt}
+\@writefile{tdo}{\contentsline {todo}{\rm  I started writing this section and will fill it out as I have time. \\ \hfill --- AB.}{21}{section*.29}\protected@file@percent }
+\pgfsyspdfmark {pgfid128}{5920357}{38412565}
+\pgfsyspdfmark {pgfid131}{36226660}{38356615}
+\pgfsyspdfmark {pgfid132}{37986383}{38201215}
+\@writefile{toc}{\contentsline {section}{\tocsection {}{}{Acknowledgements}}{21}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\tocsection {}{}{AI statement}}{21}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\tocsection {}{}{References}}{21}{section*.32}\protected@file@percent }
+\newlabel{sec:biblio}{{8}{22}{AI statement}{section*.32}{}}
+\newlabel{sec:biblio@cref}{{[section][8][]8}{[1][21][]22}{}{}{}}
+\gdef \@abspage@last{22}
+
