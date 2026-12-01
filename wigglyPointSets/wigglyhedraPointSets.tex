@@ -281,7 +281,7 @@ Generalizing these three situations, our main result is the following.
 For every point set $P$ in the plane with $n_\circ$ extremal points and~$n_\bullet$ non-extremal points, the reduced wiggly complex~$\reducedWigglyComplex_P$ is isomoprhic to the boundary complex of a simplicial convex polytope of dimension~$n_\circ + 2 n_\bullet -3$.
 \end{theorem}
 
-To state this construction more precisely, we need the following wiggly variations of the construction of the pseudotriangulation polytope from~\cite{RoteSantosStreinu-polytope}.
+To state our construction more precisely, we need the following wiggly variations of the construction of the pseudotriangulation polytope from~\cite{RoteSantosStreinu-polytope}.
 For a wiggly segment~$\arc = (p,q,L,R)$, and some parameters~$\epsilon, \zeta \in \R$ and~$a,b \in \R^2$, we define 
 \begin{itemize}
 \item its \defn{wiggly rigidity vector} as~$\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc)$, where
@@ -328,20 +328,19 @@ Then the following are equivalent:
 \end{theorem}
 
 The paper is organized as follows.
-In \cref{sec:wigglyComplex}, we properly define the wiggly complex, describe its minimal non-faces, and sketch a direct proof that it is a simplicial sphere (this result was also proved in~\cite[Coro.~3.21]{BapatDeopurkarLicata} using a deformation argument).
+In \cref{sec:wigglyComplex}, we properly define the wiggly complex, describe its minimal non-faces, and sketch a direct proof that the reduced wiggly complex is a simplicial sphere (this result was also proved in~\cite[Coro.~3.21]{BapatDeopurkarLicata} using a deformation argument).
 In \cref{sec:regularSubdivisions}, we recall classical notions of regular triangulations of vector configurations and prove \cref{thm:regularLiftingVersion}.
 In \cref{sec:rigidity}, we recall basic notions of rigidity theory of frameworks and prove basic properties concerning self-stresses and equilibrium loads.
-In \cref{sec:wigglyRigidity}, we motivate and introduce the rigidity vectors of wiggly segments, and extablish some of their basic properties.
+In \cref{sec:wigglyRigidity}, we motivate and introduce the rigidity vectors of wiggly segments, and establish some of their basic properties.
 In \cref{sec:circuit}, we construct a linear dependence as in \cref{thm:regularLiftingVersion}\,(ii) for each minimal non-face of the wiggly complex.
 In~\cref{sec:heightFunction}, we exhibit a height function~$h$ satisfying the conditions of \cref{thm:regularLiftingVersion}\,(ii) for the linear dependences described in \cref{sec:circuit}.
-Finally, in \cref{sec:repth}, we briefly survey the representation theory motications of the wiggly complex of arbitrary point sets.
+Finally, in \cref{sec:repth}, we briefly survey the representation theory motivations of the wiggly complex of arbitrary point sets.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Wiggly complex}
 \label{sec:wigglyComplex}
 
-\vincent{We decided to change wiggly complex to reduced wiggly complex, and I still need to do the changes in this section...}
 Throughout this paper, we consider an arbitrary point set~$P$ in the plane~$\R^2$ (neither necessarily aligned, nor necessarily in general position).
 A point~$p \in P$ is \defn{extremal} if it is a vertex of the convex hull of~$P$.
 We denote by~$n = n_\circ + n_\bullet$ the number of points of~$P$, where~$n_\circ$ are extremal and~$n_\bullet$ are not.
@@ -353,7 +352,6 @@ Intuitively, a wiggly segment is like a segment~$[p,q]$ between two points~$p, q
 For~$p,q \in P$, an \defn{oriented arc} from~$p$ to~$q$ is an isotopy class in the set of continuous maps~${\alpha : [0,1] \mapsto \R^2}$ that satisfy~$\alpha(0) = p$, $\alpha(1) = q$ and~$\alpha(]0,1[) \subseteq \R^2 \ssm P$.
 %We say that~$p$ and~$q$ are the \defn{endpoints} of~$\arc$, and that $\arc$ is \defn{incident} to $p$ and~$q$.
 An \defn{arc} is an oriented arc modulo reorientation.
-\vincent{search for arc and replace by segment when appropriate... Arcs can be arbitrarily complicated, segments follow a segment.}
 
 Let $p,q\in P$ and~$S = P \cap {]p,q[}$ be the subset of points of~$P$ along the open segment~$]p,q[$. A \defn{wiggly segment} is an arc between~$p$ and~$q$ obtained  perturbing the straightline arc $\alpha(t)\mapsto (1-t) p+t q$ so as to avoid each of the points of $S$ in the topologically simplest manner (\eg for each $r \in {]p,q[}$ substitute a small half-circle with center at $r$ for the portion of $\alpha$ going over $r$). Wiggly segments with endpoints $\{p, q\}$ are in bijection with partitions of $S$ into a subset $L$ of points to the left and a subset $R$ to the right of the (oriented) arc.
 For this reason we encode each wiggly segment as a quadruple~$\arc = (p, q, L, R)$ and, slightly abusing notation, will call $\arc$ itself a wiggly segment. Observe that $(p, q, L, R)$ and $(q, p, R, L)$ are considered the same wiggly segment.
@@ -382,8 +380,8 @@ A \defn{wiggly dissection} of~$P$ is a compatible set~$D$ of wiggly segments of~
 
 \begin{definition}
 \label{def:wigglyComplex}
-The \defn{wiggly complex}~$\reducedWigglyComplex_P$ is the simplicial complex of compatible subsets of internal wiggly segments on~$P$. The complex has vertex set $\wigglySegments(P)$.
-%The \defn{reduced wiggly complex}~$\reducedWigglyComplex _P$ (resp.~\defn{extended wiggly complex}~$\extendedWigglyComplex_P$) is the simplicial complex of compatible subsets of internal (resp.~of all) wiggly segments on~$P$.
+%The \defn{extended wiggly complex}~$\extendedWigglyComplex_P$ is the simplicial complex whose vertex set is~$\wigglySegments(P)$ and whose faces are compatible subsets of wiggly segments on~$P$.
+The \defn{extended wiggly complex}~$\extendedWigglyComplex _P$ (resp.~\defn{reduced wiggly complex}~$\reducedWigglyComplex_P$) is the simplicial complex of compatible subsets of all (resp.~internal) wiggly segments on~$P$.
 See \cref{fig:wigglyComplexSquarre}\,(left).
 %
 \begin{figure}[!h]
@@ -398,8 +396,7 @@ See \cref{fig:wigglyComplexSquarre}\,(left).
 A few observations about \cref{def:wigglySegments,def:compatible,def:wigglyDissection,def:wigglyComplex}:
 \begin{enumerate}
 \item When wiggly segments are encoded by quadruples~$(p, q, L, R)$ with~$p,q \in P$ and~$L \sqcup R  = {]p,q[} \cap P$, modulo reorientation~$(p, q, L, R) \sim (q, p, R, L)$, the non-crossing and pointedness conditions can be expressed in purely combinatorial terms (see~\cite{BapatPilaud}). In this paper, we find it more intuitive and convenient to also define and visualize wiggly segments and the wiggly complex in terms of isotopy classes of arcs.
-\item As the $n_\circ$ external wiggly segments are compatible with any other wiggly segments, it is convenient to ignore them in the definition of the wiggly complex~$\reducedWigglyComplex_P$, but to include them in all wiggly dissections.
-In other words, the \defn{extended wiggly complex}~$\extendedWigglyComplex_P$, defined as the simplicial complex of compatible subsets of all wiggly segments on~$P$, is a $n_\circ$-fold cone over the wiggly complex~$\reducedWigglyComplex_P$.
+\item As the $n_\circ$ external wiggly segments are compatible with any other wiggly segment, the extended wiggly complex is just the join of the $(n_\circ-1)$-simplex formed by these external segments with the reduced wiggly complex~$\reducedWigglyComplex_P$. While it is convenient to include the external wiggly segments in all wiggly dissections, it is sometimes useful to exclude them from the wiggly complex and thus to consider the reduced wiggly complex.
 \item \cref{def:compatible,def:wigglyDissection,def:wigglyComplex} were already largely studied in two specific situations. Namely, we refer to~\cite{BapatPilaud-wigglyaligned} for the case of aligned points, and to the original article of~\cite{PocchiolaVegter} and to the survey~\cite{RoteSantosStreinu-pseudotriangulations} for the case of points in general position.
 \end{enumerate}
 \end{remark}
@@ -415,13 +412,13 @@ It is sometimes convenient to characterize a simplicial complex by the minimal s
 
 \begin{lemma}
 \label{lem:minimalNonFaces}
-The minimal non-faces of the wiggly complex~$\reducedWigglyComplex_P$ can be of five different types, illustrated in \cref{fig:minimalNonFaces1}:
+The minimal non-faces of the wiggly complex~$\extendedWigglyComplex_P$ can be of five different types, illustrated in \cref{fig:minimalNonFaces1}:
 \begin{enumerate}[(i)]
-\item two arcs sharing an endpoint which lies in the interior of the segment defined by the other endpoints of the arcs (double-I),
-\item three arcs sharing an endpoint which lies in the interior of the convex hull of the other endpoints of the arcs (wye),
-\item two crossing arcs whose four endpoints are aligned (double-U),
-\item two crossing arcs with three endpoints aligned (trident),
-\item two crossing arcs whose endpoints are in convex position (cross).
+\item two wiggly segments sharing an endpoint which lies in the interior of the segment defined by the other endpoints of the wiggly segments (double-I),
+\item three wiggly segments sharing an endpoint which lies in the interior of the convex hull of the other endpoints of the wiggly segments (wye),
+\item two crossing wiggly segments whose four endpoints are aligned (double-U),
+\item two crossing wiggly segments with three endpoints aligned (trident),
+\item two crossing wiggly segments whose endpoints are in convex position (cross).
 \end{enumerate}
 %
 \end{lemma}
@@ -446,13 +443,13 @@ Note that there might be some additional points of~$P$ in the convex hull of eac
 \end{figure}
 
 \begin{proof}
-Minimal non-faces are minimal sets of arcs which are 
+Minimal non-faces are minimal sets of wiggly segments which are 
 \begin{itemize}
 \item either non-pointed: this yields (i) and (ii) depending on whether or not the endpoints are all aligned,
-\item or crossing: this yields (iii), (iv) and (v), depending on the number of aligned endpoints of the crossing arcs.
+\item or crossing: this yields (iii), (iv) and (v), depending on the number of aligned endpoints of the crossing wiggly segments.
 \end{itemize}
 Note that \cref{fig:minimalNonFaces1} is a simplification of the general situation.
-Namely, each of the arcs in the figures may have additional points along it.
+Namely, each of the wiggly segments in the figures may have additional points along it.
 \Eg if in the ``wye'' picture the segments $[p,s]$, $[q,s]$, and $[r,s]$ contain $a$, $b$ and $c$ additional points of $P$ respectively, then there are $2^{a+b+c}$ minimal non-faces supported in wiggly segments with end-points $\{p,s\}$, $\{q,s\}$, and $\{r,s\}$. %We call such additional points \defn{superfluous}.
 \paco{Not sure I like the name superfluous. They are not superfluous at all...}
 \asilata{How about~\defn{waypoints}?}
@@ -463,17 +460,17 @@ The goal of this paper is to prove the following statement, already proved for a
 
 \begin{theorem}
 \label{thm:polytope}
-The wiggly complex~$\reducedWigglyComplex_P$ is isomorphic to the boundary complex of a simple polytope of dimension~$n_\circ+2n_\bullet-3$.
+The reduced wiggly complex~$\reducedWigglyComplex_P$ is isomorphic to the boundary complex of a simple polytope of dimension~$n_\circ+2n_\bullet-3$.
 \end{theorem}
 
 \cref{thm:polytope} implies in particular that~$\reducedWigglyComplex_P$ is a simplicial sphere of dimension~$n_\circ+2n_\bullet-4$, a result independently established in~\cite[Coro.~3.21]{BapatDeopurkarLicata}.
 Note that their proof proceeds via a deformation argument, describing how the wiggly complex varies under a small perturbation of the point set.
-By contrast, our approach gives a direct polytopal realization, but it depends on the fact that the wiggly complex~$\reducedWigglyComplex_P$ is a simplicial pseudomanifold without boundary of dimension~$n_\circ+2n_\bullet-4$.
+By contrast, our approach gives a direct polytopal realization, but it depends on the fact that the reduced wiggly complex~$\reducedWigglyComplex_P$ is a simplicial pseudomanifold without boundary of dimension~$n_\circ+2n_\bullet-4$.
 We thus  sketch a direct proof of this fact, both to avoid reliance on~\cite[Coro.~3.21]{BapatDeopurkarLicata} and because we believe it offers useful geometric and combinatorial insight into the structure of the wiggly complex.
 
 \begin{definition}
-Consider a wiggly dissection~$D$ of~$P$ (we actually implicitly consider a set of pairwise non-crossing representatives of the arcs of~$D$).
-The arcs of~$D$ separate the plane~$\R^2$ into connected components, whose closure we call \defn{wiggly cells}.
+Consider a wiggly dissection~$D$ of~$P$ (we actually implicitly consider a set of pairwise non-crossing representatives of the wiggly segments of~$D$).
+The wiggly segments of~$D$ separate the plane~$\R^2$ into connected components, whose closure we call \defn{wiggly cells}.
 We call \defn{external} cell the one outside the external wiggly segments, and \defn{internal} all other cells.
 Note that each internal wiggly cell~$C$ has an external boundary component (separating it from the external cell), and may have some internal boundary component.
 The \defn{corners} of~$C$ are the convex vertices along its boundary and the \defn{chains} of~$C$ are the pieces of its boundary between two consecutive corners.
@@ -497,7 +494,7 @@ We then say that~$D$ is a \defn{wiggly triangulation}.
 \para{(i) $\Rightarrow$ (ii)}
 Consider a wiggly cell~$C$ of a maximal wiggly dissection~$D$.
 Note that~$C$ has at least $2$ corners, and at least $3$ if it has no internal boundary.
-Consider now an arc~$\arc$ between two corners of~$C$.
+Consider now an arc~$\arc$ inside~$C$ between two corners of~$C$.
 Stretch~$\arc$ until you get a geodesic~$\arc'$ inside~$C$, and cut~$\arc'$ into subarcs at the points of~$P$ it contains.
 The resulting arcs are wiggly segments compatible with~$D$ (they are non-crossing with~$D$ because~$\arc$ was inside~$C$, and they are pointed with~$D$ because the endpoints of~$\arc$ are corners of~$C$).
 By maximality of~$D$, it implies that all these wiggly segments already belong to~$D$.
@@ -1269,7 +1266,7 @@ Let $P$ be a set of~$n$ points, where~$n_\circ$ are extremal and~$n_\bullet$ are
 Consider the extended wiggly complex~$\extendedWigglyComplex_P$ realized as a family of cones in $\Equil(P) \cong \R^{2n-3}$ by assigning to each wiggly segment~$\arc$ its corresponding wiggly rigidity vector $\Rvector^\epsilon(\arc)$. Then:
 \begin{enumerate}
 \item $\extendedWigglyComplex_P$, so embedded, is a simplicial fan.
-\item In this construction $\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external arcs, is a complete simplicial polytopal fan in the quotient space  $\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
+\item In this construction $\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external wiggly segments, is a complete simplicial polytopal fan in the quotient space  $\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
 \end{enumerate}
 \vincent{Add here the polytopal realization, either with explicit height function, or saying that it exists.}
 \end{theorem}
@@ -1287,7 +1284,7 @@ The goal of this section is to construct a linear dependence as in \cref{thm:reg
 In what follows a dependence or, more generally, a linear combination of wiggly rigidity vectors in a configuration $P$ (\ie a stress), will be represented as its vector of coefficients in $\R^{\wigglySegments(P)}$. Every such vector $D$ decomposes uniquely as $D=D^+ - D^-$ where $D^+$ and $D^-$ are nonnegative and have disjoint supports. We call~$D^+$ and~$D^-$ the \defn{positive} and \defn{negative} parts of $D$.
 %Let $D$ be such a vector. By forgetting the $L$ and $R$ in each wiggly segment $(p,q,L,R)$, any such $D$ induces also a vector $D_{\lon} \in \R^{\binom{P}{2}}$. More explicitly, the map $D \mapsto D_{\lon}$ is a linear projection that adds together the coefficients of $D$ according to the end-points of their wiggly segments. 
 
-Although the self-stress needs to be on the whole wiggly configuration, we first construct a self-stress in the simplified case where the only points of the configuration are the extremes of the arcs in the non-face. Figure~\ref{fig:minimalNonFaces2} illustrates the stresses we construct for the five cases of minimal non-faces from Figure~\ref{fig:minimalNonFaces1}.
+Although the self-stress needs to be on the whole wiggly configuration, we first construct a self-stress in the simplified case where the only points of the configuration are the extremes of the wiggly segments in the non-face. Figure~\ref{fig:minimalNonFaces2} illustrates the stresses we construct for the five cases of minimal non-faces from Figure~\ref{fig:minimalNonFaces1}.
 
 \begin{figure}[!h]
 	\centerline{
@@ -1568,7 +1565,7 @@ With the above notation, there is some choice of wiggly segments in $P$ for the 
 \item $D+\epsilon D'$ is a wiggly self-stress for $P$.
 \item the negative part of $D+\epsilon D'$ is exactly $F$.
 \end{enumerate}
-Moreover, both $D$ and $D'$ use only arcs from the subconfiguration $P\cap \conv(Q)$.
+Moreover, both $D$ and $D'$ use only wiggly segments from the subconfiguration $P\cap \conv(Q)$.
 \end{corollary}
 
 \begin{proof}
@@ -1592,7 +1589,7 @@ When considering $D$ in $P$ rather than $Q$, new forces appear at the new points
 for certain loads $f^+,f^- \in \R^{2n}$ that do not  depend on $\epsilon$. 
 This is true for any choice of how to consider $D$ in $P$ (that is, of which points of $P\setminus Q$ we consider to the left or to the right of each wiggly segment from $Q$). For what follows the only important thing is to make the choice in $D^-$ to be precisely  the minimal non-face $F$ that we are looking at. 
 
-Let $\Ematrix_{D^+}(P)$ denote the set of semi-external arcs used in $D^+$, which includes at least one representative for each boundary edge of $\conv(P)= \conv(Q)$. 
+Let $\Ematrix_{D^+}(P)$ denote the set of semi-external wiggly segments used in $D^+$, which includes at least one representative for each boundary edge of $\conv(P)= \conv(Q)$. 
 ~\cref{coro:equil_cone_epsilon} implies that the load $f^- - f^+$ can be resolved as a linear combination of rows of $\Meps(P)^T$ with all coefficients nonnegative except perhaps at the wiggly segments in $\Ematrix_{D^+}(P)$. Let $D'$ be such an expression. We then have:
 \[
 \Meps(P)^T (D^+ + \epsilon D') = f_{\lon} + \epsilon f_{\trans}  + \epsilon f^-, \qquad
@@ -1616,7 +1613,7 @@ With this precaution we have
 \Meps(P)^T D^- = \tfrac\nu\epsilon + f_{0} + \epsilon f'_{1} + \epsilon f^-,
 \]
 for certain loads $f^+, f^- \in \R^{2n}$ that do not  depend on $\epsilon$, where $f'_1$ now absorbs the transversal effect of the term $\tfrac\nu\epsilon$ in the points of $P \setminus Q$. (This effect may be big, but is the same in $\Reps(p,r; \varnothing, \{q\})$ and $\Reps(p,r; \{q\}, \varnothing)$ for each point, so it contributes the same to the positive and negative sides of the dependence).
-The rest of the proof goes through: calling $\Ematrix_{D^+}(P)$  the set of semi-external arcs used in $D^+$,  
+The rest of the proof goes through: calling $\Ematrix_{D^+}(P)$  the set of semi-external wiggly segments used in $D^+$,  
 ~\cref{coro:equil_cone_epsilon} implies that $f^- - f^+$ can be rewritten as a linear combination of rows of $\Meps(P)^T$ with all coefficients nonnegative except perhaps at the wiggly segments in $\Ematrix_{D^+}(P)$. We let $D'$ be such an expression and we have have:
 \[
 \Meps(P)^T (D^+ + \epsilon D') = \tfrac\nu\epsilon +f_{0} + \epsilon f'_{1}  + \epsilon f^-, \qquad
