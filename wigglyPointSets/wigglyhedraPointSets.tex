@@ -931,15 +931,17 @@ f_p
 
 \begin{corollary}
 \label{coro:selfStressWyeCross}
-Let $P=\{p_1,p_2,p_3,p_4\}\in \R^n$ consist of four points affinely spanning $\R^2$. Then
+Let $P$ consist of four points affinely spanning $\R^2$. 
+For~$p,q \in P$, define
 \[
-\lambda_{i,j}\eqdef \det(p_i,p_k,p_l) \det(p_j,p_k,p_l),
+\lambda_{pq}\eqdef \frac{1}{\det(p,r,s) \cdot \det(q,r,s)},
 \]
-is a self-stress on $P$, where $\{i,j,k,l\} = \{1,2,3,4\}$ and~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
+where $\{r,s\} = P \ssm \{p,q\}$ and~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
+Then~$(\lambda_{pq})_{\{p,q\} \in \binom{P}{2}}$ is a self-stress on $P$.
 \end{corollary}
 
 \begin{proof}
-Follows from the previous lemma taking into account that $\lambda_i\eqdef (-1)^i \det(p_1,\stackrel{\overset{\frown}{p_i}}{\dots}, p_4)$ defines an affine dependence.
+Follows from the previous lemma taking into account that $\lambda_i \eqdef (-1)^i / \det(p_1,\stackrel{\overset{\frown}{p_i}}{\dots}, p_4)$ defines an affine dependence on~$\{p_1, p_2, p_3, p_4\}$.
 \end{proof}
 
 
