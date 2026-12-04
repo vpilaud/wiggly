@@ -135,6 +135,7 @@
 \newcommand{\David}[1]{\todo[size=\tiny,inline,color=violet!30]{#1 \hfill --- D.}}
 
 \newcommand{\natasha}[1]{\todo[size=\scriptsize,color=red!30]{\rm #1 \\ \hfill --- N.}}
+\newcommand{\Natasha}[1]{\todo[size=\tiny,inline,color=red!30]{#1 \hfill --- D.}}
 
 
 % lattices
@@ -646,8 +647,7 @@ A related notion of regular subdivisions can be derived from assigning lengths t
   When $F$ is simplicial, we say it is a \defn{scaling triangulation} of $R$.
 %  and we denote it by $\simplex$.
 \end{definition}
-\natasha{I think there's some strange stuff happening in this definition - mixed notation and half sentences. Looking at the book, maybe it is missing the comment about considering the vectors as points. }
-
+\Natasha{I think there's some strange stuff happening in this definition - mixed notation and half sentences. Looking at the book, maybe it is missing the comment about considering the vectors as points. }
 \david{new lemma}
 \begin{lemma}[{\cite[Corollary 9.5.3]{DeLoeraRambauSantos}}]
    \label{lemma:point-triangulation-as-vector-triangulation}
@@ -1049,7 +1049,7 @@ The~\defn{transversal rigidity vector} \(\Rtrans(\arc)\) of $\arc=(p, q, L, R)$ 
 \Rtrans(\arc) \eqdef \sum_{r\in L} \Rtrans(p,q;r) - \sum_{r\in R} \Rtrans(p,q;r).
 \]
 For \(\epsilon > 0\), the~\defn{(total) wiggly rigidity vector} \(\Reps(\arc)\) is defined as
-\vincent{should we say here that \(\Reps(\arc)\) is a load in equilibrium?}\paco{This is~\cref{lemma:kernel}}
+\vincent{should we say here that \(\Reps(\arc)\) is a load in equilibrium?}\paco{That is~\cref{lemma:kernel}}
 \[\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc).\]
 \end{definition}
 
