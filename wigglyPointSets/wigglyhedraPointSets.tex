@@ -316,7 +316,7 @@ We then denote by~$\Rbareps(\arc)$ the projection of~$\Reps(\arc)$ orthogonal to
 For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedWigglyComplex_P$  is isomorphic to the boundary complex of the convex hull of the points~$\Rbareps(\arc)/\hzeta(\arc)$ for all internal wiggly arcs~$\arc$ of~$P$ for a suitable choice of parameters~$\epsilon, \zeta \in \R$ and~$a = b \in \R^2$.
 \end{theorem}
 
-Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent to the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
+Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent of the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
 
 \begin{theorem}
 \label{thm:regularLiftingVersion}
@@ -560,7 +560,7 @@ The wiggly flip graph~$\wigglyFlipGraph_P$ is regular of degree~$n_\circ+2n_\bul
 Consider an internal wiggly segment~$\arc$ in a wiggly triangulation~$T$ of~$P$.
 Let~$Q$ denote the wiggly quadrangle obtained by merging the two wiggly triangles incident to~$\arc$.
 By~\cref{prop:diagonals}, there are precisely two wiggly segments of~$P$ inside~$Q$ and compatible with~$Q$.
-This proves that~$\wigglyFlipGraph_P$ is $(v+2w-3)$-regular.
+This proves that~$\wigglyFlipGraph_P$ is $(n_\circ+2n_\bullet-3)$-regular.
 
 Consider now an arbitrary order~$p_1, \dots, p_n$ of~$P$ such that~$p_i$ lies on the complement of the convex hull of~$\{p_1, \dots, p_{i-1}\}$ for all~$i \in [n]$.
 For all~$i \in [n]$, define inductively the wiggly triangulation~$T_i^\circ$ of~$P_i \eqdef \{p_1, \dots, p_i\}$ obtained from~$T_{i-1}^\circ$ by adding all external wiggly segments of~$P_i$.
@@ -592,7 +592,7 @@ In this section we review the main results about regular triangulations, and the
 %\begin{definition}
 %  \label{def:lower-hull}
   %Let $A^h$ be a finite point set in $\R^{d+1}$. 
-  The \defn{lower hull} (resp. upper hull)
+  The \defn{lower hull} (resp. \defn{upper hull})
   of $A^h$ is the geometric polyhedral fan given by the faces of the positive span of $A^h$
   contained in some facet whose outward normal vector has a negative
   (resp. positive) last coordinate.
@@ -643,7 +643,7 @@ A related notion of regular subdivisions can be derived from assigning lengths t
 %  Let $R$ be a finite set of vectors. 
   A fan $F$ with rays $R$ is a \defn{scaling subdivision}
   of $R$ if it can be obtained as the outer hull of some positive scaling of $R$.
-  \defn{scaling} of $R$.
+  %\defn{scaling} of $R$.
 %
   When $F$ is simplicial, we say it is a \defn{scaling triangulation} of $R$.
 %  and we denote it by $\simplex$.
@@ -653,7 +653,7 @@ A related notion of regular subdivisions can be derived from assigning lengths t
 \begin{lemma}[{\cite[Corollary 9.5.3]{DeLoeraRambauSantos}}]
    \label{lemma:point-triangulation-as-vector-triangulation}
    Let $R$ be a finite vector set.
-   Then, the regular subdicision of $R$ obtained with a certain a \defn{height choice}  $h\in \R^P$ coincides
+   Then, the regular subdivision of $R$ obtained with a certain \defn{height choice}  $h\in \R^P$ coincides
    with the scaling subdivision of $R$ obtained with the scaling factor $f(p) \eqdef \tfrac{1}{h(P)}$.
 \end{lemma}
 \begin{proof}
