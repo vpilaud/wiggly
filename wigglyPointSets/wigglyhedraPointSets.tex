@@ -1058,6 +1058,33 @@ For \(\epsilon > 0\), the~\defn{(total) wiggly rigidity vector} \(\Reps(\arc)\) 
 The intuition behind this definition is to think of the wiggly segment as a rubberband pulling  the points $p$ and $q$ longitudinally towards one another, but also ``pushing'' the intermediate points in $L\cup R$ transversally away from the segment $[p,q]$, as if they were physical discs of small but non-zero radius \paco{PICTURE?}.
 The transversal component is considered much smaller than the longitudinal one. In fact, the parameter $\epsilon$ will be required to be ``sufficiently small'' in many of our statements.
 
+Our main result is the following.
+
+\begin{theorem}
+\label{thm:wigglyFan}
+Let $P$ be a set of~$n$ points, where~$n_\circ$ are extremal and~$n_\bullet$ are not.
+Assign each wiggly segment~$\arc$ its corresponding wiggly rigidity vector $\Rvector^\epsilon(\arc)$.
+Then, for  $\epsilon$ sufficiently small,
+\begin{enumerate}
+\item the extended wiggly complex~$\extendedWigglyComplex_P$ is embedded as a simplicial fan covering~$\Comp(P)$ in the space~$\Equil(P) \cong \R^{2n-3}$,
+\item the reduced wiggly complex~$\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external wiggly segments in~$\extendedWigglyComplex_P$, is embedded as a complete simplicial polytopal fan in the quotient space  $\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
+\end{enumerate}
+\end{theorem}
+
+%\begin{theorem}
+%\label{thm:wigglyFan}
+%Let $P$ be a set of~$n$ points, where~$n_\circ$ are extremal and~$n_\bullet$ are not.
+%Consider the extended wiggly complex~$\extendedWigglyComplex_P$ realized as a family of cones in $\Equil(P) \cong \R^{2n-3}$ by assigning to each wiggly segment~$\arc$ its corresponding wiggly rigidity vector $\Rvector^\epsilon(\arc)$. Then, for $\epsilon$ sufficiently small,
+%\begin{enumerate}
+%\item the extended wiggly complex~$\extendedWigglyComplex_P$, so embedded, is a simplicial fan,
+%\item the reduced wiggly complex~$\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external wiggly segments in~$\extendedWigglyComplex_P$, is embedded as a complete simplicial polytopal fan in the quotient space~$\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
+%\end{enumerate}
+%\end{theorem}
+
+In fact, part (1) follows from (2) and the (obvious) fact that the $n_\circ$ external wiggly segments are independent. So, we only need to prove (2). 
+In the next two sections, we will apply the criterion of \cref{thm:regularLiftingVersion}\,(ii) to prove the following statement: we describe the linear dependences on the wiggly rigidity vectors of the minimal non-faces of the wiggly complex in \cref{sec:circuit}, and we exhibit the height function in \cref{sec:heightFunction}.
+For the moment, we gather in the end of this section some basic properties of our wiggly rigidity vectors.
+
 \begin{remark}
 \label{rem:barycentric}
 Each point~$r \in {]p,q[}$ can be written uniquely as
@@ -1183,8 +1210,7 @@ if $p$ lies in the interior of $\conv{P}$ we cancel the force at $p$ using the l
 if $p$ lies in the relative interior of an edge $\{p_i,p_{i+1}\}$ of $\conv(P)$ we cancel the force at $p$ using the longitudinal vectors $\Rlong(p,p_i)$ and $\Rlong(p,p_{i+1})$, plus the (perhaps partial) wiggly vectors $\Reps(p_i,p_{i+1}, \{p\},\varnothing)$ and $\Reps(p_i,p_{i+1},\varnothing,  \{p\})$. 
 This can be done even when $\conv(P)$ is a segment $[p_1,p_2]$. 
 
-Now we have two cases: if  $\conv(P)$ is a segment the final load obtained in the previous paragraph is automatically a multiple of $\Rlong(p_1,p_2)$, which finishes the proof. If $P$ affinely spans $\R^2$ then the load we have vanishes except at extremal points. \cref{lema:partial_rigidity} implies that this load is a linear combination of  $\Ematrix(P)$.
-\natasha{should this be $-E(P)$?}
+Now we have two cases: if  $\conv(P)$ is a segment the final load obtained in the previous paragraph is automatically a multiple of $\Rlong(p_1,p_2)$, which finishes the proof. If $P$ affinely spans $\R^2$ then the load we have vanishes except at extremal points. \cref{lema:partial_rigidity} implies that this load is a linear combination of~$-\Ematrix(P)$.
 \end{proof}
 
 For our next proof and in other parts of the paper we use the following elementary fact about cones in real vector spaces:
@@ -1270,22 +1296,6 @@ Hence, using~\cref{lemma:spanning} again, $\Comp^\epsilon(P)$ together with $\{ 
 %\]
 %\end{proof}
 %}
-
-Our main result is the following.
-
-\begin{theorem}
-\label{thm:wigglyFan}
-Let $P$ be a set of~$n$ points, where~$n_\circ$ are extremal and~$n_\bullet$ are not.
-Consider the extended wiggly complex~$\extendedWigglyComplex_P$ realized as a family of cones in $\Equil(P) \cong \R^{2n-3}$ by assigning to each wiggly segment~$\arc$ its corresponding wiggly rigidity vector $\Rvector^\epsilon(\arc)$. Then:
-\begin{enumerate}
-\item $\extendedWigglyComplex_P$, so embedded, is a simplicial fan.
-\item In this construction $\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external wiggly segments, is a complete simplicial polytopal fan in the quotient space  $\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
-\end{enumerate}
-\vincent{Add here the polytopal realization, either with explicit height function, or saying that it exists.}
-\end{theorem}
-
-In fact, part (1) follows from (2) and the (obvious) fact that the $n_\circ$ external wiggly segments are independent. So, we only need to prove (2). 
-In the next two sections, we will apply the criterion of \cref{thm:regularLiftingVersion}\,(ii) to prove the following statement: we describe the linear dependences on the wiggly rigidity vectors of the minimal non-faces of the wiggly complex in \cref{sec:circuit}, and we exhibit the height function in \cref{sec:heightFunction}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
