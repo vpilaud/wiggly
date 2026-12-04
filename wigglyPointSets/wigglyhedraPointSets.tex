@@ -265,16 +265,16 @@ This general definition extends three particular relevant situations which alrea
 \begin{itemize}
 \item  When~$P$ is in convex position, the wiggly complex is the simplicial \defn{associahedron}.
 Its facets are given by triangulations of~$P$, and are in bijection with binary trees, or with $312$-avoiding permutations, which define a sublattice of the weak order.
-Its dual is the boundary complex of the classical associahedron, which admits several possible realizations, in particular as a secondary polytope~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}, as a deformed permutahedron~\cite{Loday,PilaudSantos-quotientopes,PilaudSantosZiegler}, or as a generalized associahedron from cluster algebras~\cite{ChapotonFominZelevinsky,HohlwegPilaudStella}.
+Its dual is the boundary complex of the classical associahedron, which admits several realizations, notably as a secondary polytope~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}, as a deformed permutahedron~\cite{Loday,HohlwegLange,PilaudSantos-quotientopes,PilaudSantosZiegler}, or as a generalized associahedron from cluster algebras~\cite{ChapotonFominZelevinsky,HohlwegLangeThomas,HohlwegPilaudStella}.
 
 \item More generally, when~$P$ is in general position, the wiggly segments are just standard segments, and the facets of the wiggly complex of~$P$ are the \defn{pointed pseudotriangulations} of~$P$.
 These were introduced in computational geometry as a data structure to compute the visibility complex of a collection of convex bodies~\cite{PocchiolaVegter}.
-They were later connected to minimally rigid frameworks on~$P$, which was instrumental to prove that the dual complex as the boundary complex of a convex polytope~\cite{RoteSantosStreinu-polytope}.
+They were later connected to minimally rigid frameworks on~$P$, which was instrumental to realize the complex as the boundary complex of a convex polytope~\cite{RoteSantosStreinu-polytope}.
 See also the survey~\cite{RoteSantosStreinu-pseudotriangulations}.
 
 \item When~$P$ is a set of aligned points, the wiggly complex was studied in detail in~\cite{BapatPilaud-wigglyaligned}.
 Its facets were shown to be in bijection with certain \defn{wiggly permutations} of~$[2n]$, which define a sublattice of the weak order.
-Its dual was also realized as the boundary complex of a convex polytope in~\cite{BapatPilaud-wigglyaligned}.
+It was also realized as the boundary complex of a convex polytope in~\cite{BapatPilaud-wigglyaligned}.
 \end{itemize}
 
 Generalizing these three situations, our main result is the following.
@@ -284,23 +284,29 @@ For every point set $P$ in the plane with $n_\circ$ extremal points and~$n_\bull
 \end{theorem}
 
 To state our construction more precisely, we need the following wiggly variations of the construction of the pseudotriangulation polytope from~\cite{RoteSantosStreinu-polytope}.
-For a wiggly segment~$\arc = (p,q,L,R)$, and some parameters~$\epsilon, \zeta \in \R$ and~$a,b \in \R^2$, we define 
+We work in the vector space~$(\R^2)^P \cong \R^{2n}$, where~$|P| = n = n_\circ + n_\bullet$.
+For each $p\in P$, let $\one_p$ denote the matrix in $(\R^{2\times 2})^P \cong \R^{2\times 2n}$ having an identity $2\times 2$ matrix in the block of $p$ and zeroes elsewhere.
+Observe that for~$x\in \R^2$, the vector~$x \one_p \in (\R^2)^P$ has $x$ in the $p$th block and zeroes elsewhere.
+Let~$\epsilon, \zeta \in \R$ and~$a,b \in \R^2$ be some global parameters to be decided a posteriori.
+Consider a wiggly segment~$\arc$ of~$P$, and denote its endpoints by~$p$ and~$q$ and the subsets of~$P \cap {]p,q[}$ on its left and right by~$L$ and~$R$, respectively.
+Define
 \begin{itemize}
-\item its \defn{wiggly rigidity vector} as~$\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc)$, where
+\item its \defn{wiggly rigidity vector} as the vector~$\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc)$ of~$(\R^2)^P$, where
 \[
 \Rlong(\arc) \eqdef (q-p) (\one_p  - \one_q)
 \quad\text{and}\quad
-\Rtrans(p,q;r) \eqdef (q-p)^\perp \one_r - (q-r)^\perp  \one_p - (r-p)^\perp  \one_q.
+\Rtrans(\arc) \eqdef \sum_{r\in L} \Rtrans(p,q;r) - \sum_{r\in R} \Rtrans(p,q;r)
 \]
-\item its \defn{height}~$\hzeta(\arc) \eqdef \hlong(\arc) + \zeta\htrans(\arc)$, where
+with~$\Rtrans(p,q;r) \eqdef (q-p)^\perp \one_r - (q-r)^\perp  \one_p - (r-p)^\perp  \one_q$,
+\item its \defn{height} as the scalar~$\hzeta(\arc) \eqdef \hlong(\arc) + \zeta\htrans(\arc)$, where
 \[
 \hlong(\arc) \eqdef \det(a,p,q) \cdot \det(b,p,q)
 \quad\text{and}\quad
 \htrans(\arc) \eqdef \|p-q\|.
 \]
 \end{itemize}
-\natasha{It could be helpful to specify the $r$ above is an intermediate point (to me it is not clear what $R_t(\alpha)$ should be here).}
-The longitudinal parts~$\Rlong(\arc)$ and~$\hlong(\arc)$ are the standard rigidity vector and height of the segment~$[p,q]$, to which we add transversal parts~$\Rtrans(\arc)$ and~$\htrans(\arc)$ depending on the intermediate points~$L,R$ along the segment~$[p,q]$.
+
+The longitudinal parts~$\Rlong(\arc)$ and~$\hlong(\arc)$ are the standard rigidity vector and height of the segment~$[p,q]$, to which we add transversal parts~$\Rtrans(\arc)$ and~$\htrans(\arc)$ depending on the intermediate points~$L$ to the left of~$\arc$ and~$R$ to the right of~$\arc$ along the segment~$[p,q]$.
 We then denote by~$\Rbareps(\arc)$ the projection of~$\Reps(\arc)$ orthogonal to the space generated by the rigidity vectors of the external segments of~$P$.
 
 \begin{theorem}
@@ -308,7 +314,7 @@ We then denote by~$\Rbareps(\arc)$ the projection of~$\Reps(\arc)$ orthogonal to
 For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedWigglyComplex_P$  is isomorphic to the boundary complex of the convex hull of the points~$\Rbareps(\arc)/\hzeta(\arc)$ for all internal wiggly arcs~$\arc$ of~$P$ for a suitable choice of parameters~$\epsilon, \zeta \in \R$ and~$a = b \in \R^2$.
 \end{theorem}
 
-Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions}, reminiscent to the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
+Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent to the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
 
 \begin{theorem}
 \label{thm:regularLiftingVersion}
@@ -317,7 +323,7 @@ let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R^{>0}$ be
 Then the following are equivalent:
 \begin{enumerate}[(i)]
   %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
-  \item $\simplex$ is the boundary complex of the convex hull of the points~$\left\{\tfrac1{h(\arc)} \, \b{R}(\arc) : \arc \in A\right\}$,
+  \item $\simplex$ is the boundary complex of the convex hull of the points~$\left\{\b{R}(\arc)/h(\arc) : \arc \in A\right\}$,
   \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector
   configuration~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$h$, that is,
   \[
@@ -925,11 +931,11 @@ f_p
 
 \begin{corollary}
 \label{coro:selfStressWyeCross}
-Let $P=\{p_1,p_2,p_3,p_4\}\in \R^n$ consist of four points affinely spanning $\R^2$. Then, the following is a self-stress on $P$:
+Let $P=\{p_1,p_2,p_3,p_4\}\in \R^n$ consist of four points affinely spanning $\R^2$. Then
 \[
 \lambda_{i,j}\eqdef \det(p_i,p_k,p_l) \det(p_j,p_k,p_l),
 \]
-where $\{i,j,k,l\} = \{1,2,3,4\}$.
+is a self-stress on $P$, where $\{i,j,k,l\} = \{1,2,3,4\}$ and~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
 \end{corollary}
 
 \begin{proof}
@@ -1015,7 +1021,7 @@ We here generalize that construction to non-general position, for which we need 
 A different generalization of the construction of \cite{RoteSantosStreinu-polytope}, based on removing the pointedness assumption, is in~\cite{OrdenSantos}. It would be interesting to find a common generalization of that one and the one in this paper.}
 
 We introduce the following useful notation: 
-For each $p\in P$ let $\one_p$ denote the matrix in $(\R^{2\times 2})^P \cong \R^{2\times 2n}$ having an identity $2\times 2$ matrix in the block of $p$ and zeroes elsewhere. Observe that for an $x\in \R^2$ we have that $x \one_p \in (\R^2)^P$ equals the vector that has $x$ in the $p$th block and zeroes elsewhere.
+For each $p\in P$, let $\one_p$ denote the matrix in $(\R^{2\times 2})^P \cong \R^{2\times 2n}$ having an identity $2\times 2$ matrix in the block of $p$ and zeroes elsewhere. Observe that for~$x\in \R^2$, the vector~$x \one_p \in (\R^2)^P$ has~$x$ in the $p$th block and zeroes elsewhere.
 Hence, the classical rigidity vector $\Rvector(p,q)$ as defined above can be expressed as follows:
 
 Let $\arc=(p, q, L, R)$ be a \defn{partial wiggly segment}, by which we mean that $L$ and $R$ are disjoint subsets of ${]p,q[} \cap P$, but their union is not necessarily~${]p,q[} \cap P$.
@@ -1721,12 +1727,15 @@ Thus each arc \(\beta\) corresponds to some face of the extended wiggly complex 
 
 \section*{Acknowledgements}
 
-Spencer Backmann. \\
-This research was partially conducted during the Intensive Research Program on Combinatorial Geometries and Geometric Combinatorics, held at the Centre de Recerca Matemàtica in October-November 2025, and funded by the Severo Ochoa and María de Maeztu Program for Centers and Units of Excellence in R\&D (CEX2020-001084-M), the Institute de Matemàtica de la Universitat de Barcelona, and the Spanish projects PID2022-137283NB-C21 and RED2024-153572-T of MICIU/AEI /10.13039/501100011033.
+We thank Spencer Backman for pointing out that the wiggly complex of any non-aligned point set can also be realized by iterative face truncations of a pseudotriangulation polytope.
+
+This project was one of the research projects of the Intensive Research Program on Combinatorial Geometries and Geometric Combinatorics, held at the Centre de Recerca Matemàtica in October-November 2025, and funded by the Severo Ochoa and María de Maeztu Program for Centers and Units of Excellence in R\&D (CEX2020-001084-M), the Institute de Matemàtica de la Universitat de Barcelona, and the Spanish projects PID2022-137283NB-C21 and RED2024-153572-T of MICIU/AEI /10.13039/501100011033.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section*{AI statement}
+
+We did not use AI tools for this research.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
