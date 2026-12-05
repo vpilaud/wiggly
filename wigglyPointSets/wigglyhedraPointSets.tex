@@ -255,15 +255,24 @@ The wiggly complex of an arbitrary (neither necessarily aligned, nor necessarily
 \label{sec:introduction}
 
 Fix an arbitrary point set~$P$ in the plane~$\R^2$ (neither necessarily aligned, nor necessarily in general position).
-A \defn{wiggly segment} of~$P$ is like a segment~$[p,q]$ between two points~$p, q \in P$, except that the path locally deviates to one side or the other of every point of~$P$ along the open segment~$]p,q[$.
-The \defn{extended wiggly complex}~$\extendedWigglyComplex_P$ is the simplicial complex of subsets~$D$ of wiggly segments of~$P$ which are \defn{pointed} (for any point~$p$ of~$P$, the set of points~$q \in P$ so that~$D$ contains a wiggly segment with endpoints~$\{p,q\}$ is contained in an open half-space at~$p$) and pairwise \defn{non-crossing} (no two wiggly segments of~$D$ cross in their relative interior).
-Note that,  the external wiggly segments of~$P$ are pointed and non-crossing with any other wiggly segment.
-In other words, the extended wiggly complex~$\extendedWigglyComplex_P$ is the join of the simplex formed by these external wiggly arcs with the \defn{reduced wiggly complex}~$\reducedWigglyComplex_P$.
+A \defn{wiggly segment} in~$P$ is like a segment~$[p,q]$ between two points~$p, q \in P$, except that the path locally deviates to one side or the other of every point of~$P$ along the open segment~$]p,q[$.
+Formally, a wiggly segment is a tuple~$\arc=(p,q, L,R)$ with $p,q\in P$ and $L,R$ a partition of of $]p,q[ \cap P$, understood as the sets of points that lie respectively to the left and to the right of the wiggly segment when travelling from $p$ to $q$. We identify $8p,q, L,R) = (q, p, R, L)$. 
+A subset~$D$ of wiggly segments of~$P$ is called \defn{pointed} if for each point~$p$ of~$P$, the set 
+\[
+\{q \in P : D  \text{ contains a wiggly segment with endpoints } \{p,q\} 
+\]
+is contained in an open half-space at~$p$, and pairwise \defn{non-crossing}  if no two wiggly segments of~$D$ cross in their relative interior. Since both properties are closed under taking subsets, the pointed and non-crossing subsets of wiggly segments in~$P$ form a simplicial complex, which we call the  \defn{extended wiggly complex}~$\extendedWigglyComplex_P$.
+
+A wiggly segment~$\arc=(p,q, L,R)$ is~\defn{external} if $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order and $R=\varnothing$ (hence $L=]p,q[ \cap P$).
+Note that the external wiggly segments of~$P$ can be added to any pointed and non-crossing set of wiggly segments without breaking any of the two properties.
+Hence, the extended wiggly complex~$\extendedWigglyComplex_P$ is combinatorially the join of a simplex formed by these external wiggly arcs with a \defn{reduced wiggly complex}~$\reducedWigglyComplex_P$.
 See \cref{sec:wigglyComplex} for details, and \cref{fig:wigglyComplexSquarre,fig:minimalNonFaces1,fig:wigglyComplexTriangle} for illustrations.
 
-The wiggly complex for arbitrary point sets was introduced in~\cite{BapatDeopurkarLicata,BapatPilaud-wigglyaligned}.
-Their motivations from stability conditions in representation theory are briefly presented in \cref{sec:repth}.
-This general definition extends three particular relevant situations which already appeared in the literature:
+
+
+The wiggly complex was introduced for arbitrary point sets in~\cite{BapatDeopurkarLicata,BapatPilaud-wigglyaligned}, where wiggly segments were called~\defn{pseudo-straight} segments.\paco{They prove the wiggly complex to be a sphere, right?}
+Their motivations from stability conditions in representation theory are briefly presented in \cref{sec:repth} and one of their main results is that $\extendedWigglyComplex_P$ and~$\reducedWigglyComplex_P$ are respectively a topological ball and sphere~\cite[Coro.~3.21]{BapatDeopurkarLicata}.
+This general definition extends three particular relevant situations which appeared before in the literature:
 \begin{itemize}
 \item  When~$P$ is in convex position, the wiggly complex is the simplicial \defn{associahedron}.
 Its facets are given by triangulations of~$P$, and are in bijection with binary trees, or with $312$-avoiding permutations, which define a sublattice of the weak order.
@@ -285,13 +294,12 @@ Generalizing these three situations, our main result is the following.
 For every point set $P$ in the plane with $n_\circ$ extremal points and~$n_\bullet$ non-extremal points, the reduced wiggly complex~$\reducedWigglyComplex_P$ is isomoprhic to the boundary complex of a simplicial convex polytope of dimension~$n_\circ + 2 n_\bullet -3$.
 \end{theorem}
 
-To state our construction more precisely, we need the following wiggly variations of the construction of the pseudotriangulation polytope from~\cite{RoteSantosStreinu-polytope}.
+Our realization of the polytope uses rigidity theoretical considerations, in fact generalizing to the wiggly context the  construction of the pseudotriangulation polytope from~\cite{RoteSantosStreinu-polytope}.
 We work in the vector space~$(\R^2)^P \cong \R^{2n}$, where~$|P| = n = n_\circ + n_\bullet$.
 For each $p\in P$, let $\one_p$ denote the matrix in $(\R^{2\times 2})^P \cong \R^{2\times 2n}$ having an identity $2\times 2$ matrix in the block of $p$ and zeroes elsewhere.
 Observe that for~$x\in \R^2$, the vector~$x \one_p \in (\R^2)^P$ has $x$ in the $p$th block and zeroes elsewhere.
-Let~$\epsilon, \zeta \in \R$ and~$a,b \in \R^2$ be some global parameters to be decided a posteriori.
-Consider a wiggly segment~$\arc$ of~$P$, and denote its endpoints by~$p$ and~$q$ and the subsets of~$P \cap {]p,q[}$ on its left and right by~$L$ and~$R$, respectively.
-Define
+Let~$\epsilon, \zeta \in \R_{>0}$ and~$a,b \in \R^2$ be some global parameters to be decided a posteriori.
+For each wiggly segment~$\arc=(p,q, L,R)$ of~$P$ we define
 \begin{itemize}
 \item its \defn{wiggly rigidity vector} as the vector~$\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc)$ of~$(\R^2)^P$, where
 \[
@@ -308,7 +316,8 @@ with~$\Rtrans(p,q;r) \eqdef (q-p)^\perp \one_r - (q-r)^\perp  \one_p - (r-p)^\pe
 \]
 \end{itemize}
 
-The longitudinal parts~$\Rlong(\arc)$ and~$\hlong(\arc)$ are the standard rigidity vector and height of the segment~$[p,q]$, to which we add transversal parts~$\Rtrans(\arc)$ and~$\htrans(\arc)$ depending on the intermediate points~$L$ to the left of~$\arc$ and~$R$ to the right of~$\arc$ along the segment~$[p,q]$.
+The longitudinal parts~$\Rlong(\arc)$ is the standard rigidity vector associated to the segment~$[p,q]$, and~$\hlong(\arc)$ is the height vector used in~\cite{RoteSantosStreinu-polytope} to construct the polytope when $P$ is in general position. 
+To them we add transversal parts~$\Rtrans(\arc)$ and~$\htrans(\arc)$ depending on the intermediate points~$L$ to the left of~$\arc$ and~$R$ to the right of~$\arc$ along the segment~$[p,q]$.
 We then denote by~$\Rbareps(\arc)$ the projection of~$\Reps(\arc)$ orthogonal to the space generated by the rigidity vectors of the external segments of~$P$.
 
 \begin{theorem}
@@ -352,15 +361,15 @@ Finally, in \cref{sec:repth}, we briefly survey the representation theory motiva
 \section{Wiggly complex}
 \label{sec:wigglyComplex}
 
-Throughout this paper, we consider an arbitrary point set~$P$ in the plane~$\R^2$ (neither necessarily aligned, nor necessarily in general position).
+Throughout this paper, we consider an arbitrary point set~$P$ in the plane~$\R^2$.
 A point~$p \in P$ is \defn{extremal} if it is a vertex of the convex hull of~$P$.
 We denote by~$n = n_\circ + n_\bullet$ the number of points of~$P$, where~$n_\circ$ are extremal and~$n_\bullet$ are not.
 We first define the wiggly segments of~$P$.
-Intuitively, a wiggly segment is like a segment~$[p,q]$ between two points~$p, q \in P$, except that the path locally deviates to one side or the other of every point of~$P$ along the open segment~$]p,q[$.
+%Intuitively, a wiggly segment is like a segment~$[p,q]$ between two points~$p, q \in P$, except that the path locally deviates to one side or the other of every point of~$P$ along the open segment~$]p,q[$.
 
 \begin{definition}
 \label{def:wigglySegments}
-For~$p,q \in P$, an \defn{oriented arc} from~$p$ to~$q$ is an isotopy class in the set of continuous maps~${\alpha : [0,1] \mapsto \R^2}$ that satisfy~$\alpha(0) = p$, $\alpha(1) = q$ and~$\alpha(]0,1[) \subseteq \R^2 \ssm P$.
+For~$p,q \in P$, an \defn{oriented arc} from~$p$ to~$q$ in $P$ is an isotopy class in the set of continuous maps~${\alpha : [0,1] \mapsto \R^2}$ that satisfy~$\alpha(0) = p$, $\alpha(1) = q$ and~$\alpha(]0,1[) \subseteq \R^2 \ssm P$.
 %We say that~$p$ and~$q$ are the \defn{endpoints} of~$\arc$, and that $\arc$ is \defn{incident} to $p$ and~$q$.
 An \defn{arc} is an oriented arc modulo reorientation.
 
@@ -406,9 +415,9 @@ See \cref{fig:wigglyComplexSquarre}\,(left).
 \begin{remark}
 A few observations about \cref{def:wigglySegments,def:compatible,def:wigglyDissection,def:wigglyComplex}:
 \begin{enumerate}
-\item When wiggly segments are encoded by quadruples~$(p, q, L, R)$ with~$p,q \in P$ and~$L \sqcup R  = {]p,q[} \cap P$, modulo reorientation~$(p, q, L, R) \sim (q, p, R, L)$, the non-crossing and pointedness conditions can be expressed in purely combinatorial terms (see~\cite{BapatPilaud}). In this paper, we find it more intuitive and convenient to also define and visualize wiggly segments and the wiggly complex in terms of isotopy classes of arcs.
-\item As the $n_\circ$ external wiggly segments are compatible with any other wiggly segment, the extended wiggly complex is just the join of the $(n_\circ-1)$-simplex formed by these external segments with the reduced wiggly complex~$\reducedWigglyComplex_P$. While it is convenient to include the external wiggly segments in all wiggly dissections, it is sometimes useful to exclude them from the wiggly complex and thus to consider the reduced wiggly complex.
-\item \cref{def:compatible,def:wigglyDissection,def:wigglyComplex} were already largely studied in two specific situations. Namely, we refer to~\cite{BapatPilaud-wigglyaligned} for the case of aligned points, and to the original article of~\cite{PocchiolaVegter} and to the survey~\cite{RoteSantosStreinu-pseudotriangulations} for the case of points in general position.
+\item The non-crossing and pointedness conditions can be expressed in purely combinatorial terms on the quadruples~$(p, q, L, R)$ that represent wiggly segments (see~\cite{BapatPilaud}). In this paper, we find it more intuitive and convenient to also define and visualize wiggly segments and the wiggly complex in terms of isotopy classes of arcs.
+\item As the $n_\circ$ external wiggly segments are compatible with any other wiggly segment, the extended wiggly complex is just the join of the $(n_\circ-1)$-simplex formed by these external segments with the reduced wiggly complex~$\reducedWigglyComplex_P$. %While it is convenient to include the external wiggly segments in all wiggly dissections, it is sometimes useful to exclude them from the wiggly complex and thus to consider the reduced wiggly complex.
+\item \cref{def:compatible,def:wigglyDissection,def:wigglyComplex} have been already studied for aligned point sets~\cite{BapatPilaud-wigglyaligned} and for point sets in general position~\cite{PocchiolaVegter, RoteSantosStreinu-polytope, RoteSantosStreinu-pseudotriangulations}.
 \end{enumerate}
 \end{remark}
 
@@ -419,17 +428,17 @@ A few observations about \cref{def:wigglySegments,def:compatible,def:wigglyDisse
 %The wiggly complex~$\reducedWigglyComplex_P$ is a simplicial sphere of dimension~$n_\circ+2n_\bullet-3$.
 %\end{theorem}
 
-It is sometimes convenient to characterize a simplicial complex by the minimal sets that are not faces in it. For the wiggly complex the following statement gives us such a characterization.
+A simplicial complex is most commonly characterized by its set of~\defn{facets}, \ie maximal faces, but it can alternatively be characterized by its~\defn{minimal non-faces}, \ie the minimal sets that are not faces in it. For the wiggly complex the following statement gives us the latter characterization, and~\cref{prop:wigglyTriangulation} below gives the former.
 
 \begin{lemma}
 \label{lem:minimalNonFaces}
-The minimal non-faces of the wiggly complex~$\extendedWigglyComplex_P$ can be of five different types, illustrated in \cref{fig:minimalNonFaces1}:
+Every minimal non-face of the wiggly complex~$\extendedWigglyComplex_P$ is of one of the following five types, illustrated in \cref{fig:minimalNonFaces1}:
 \begin{enumerate}[(i)]
-\item two wiggly segments sharing an endpoint which lies in the interior of the segment defined by the other endpoints of the wiggly segments (double-I),
-\item three wiggly segments sharing an endpoint which lies in the interior of the convex hull of the other endpoints of the wiggly segments (wye),
+\item two wiggly segments sharing an endpoint which lies in the interior of the segment defined by the other two endpoints of the wiggly segments (double-I),
+\item three wiggly segments sharing an endpoint which lies in the interior of the convex hull of the other three endpoints of the wiggly segments (wye),
 \item two crossing wiggly segments whose four endpoints are aligned (double-U),
-\item two crossing wiggly segments with three endpoints aligned (trident),
-\item two crossing wiggly segments whose endpoints are in convex position (cross).
+\item two crossing wiggly segments with three of their four endpoints aligned (trident),
+\item two crossing wiggly segments whose four endpoints are in convex position (cross).
 \end{enumerate}
 %
 \end{lemma}
@@ -461,10 +470,10 @@ Minimal non-faces are minimal sets of wiggly segments which are
 \end{itemize}
 Note that \cref{fig:minimalNonFaces1} is a simplification of the general situation.
 Namely, each of the wiggly segments in the figures may have additional points along it.
-\Eg if in the ``wye'' picture the segments $[p,s]$, $[q,s]$, and $[r,s]$ contain $a$, $b$ and $c$ additional points of $P$ respectively, then there are $2^{a+b+c}$ minimal non-faces supported in wiggly segments with end-points $\{p,s\}$, $\{q,s\}$, and $\{r,s\}$. %We call such additional points \defn{superfluous}.
-\paco{Not sure I like the name superfluous. They are not superfluous at all...}
-\asilata{How about~\defn{waypoints}?}
-\paco{maybe we do not need a ``definition''. These points are already called ``intermediate'' in a couple of places}
+\Eg in the ``wye'' picture the segments $[p,s]$, $[q,s]$, and $[r,s]$ may contain $a$, $b$ and $c$ additional points of $P$ respectively, producing $2^{a+b+c}$ minimal non-faces supported in wiggly segments with end-points $\{p,s\}$, $\{q,s\}$, and $\{r,s\}$. %We call such additional points \defn{superfluous}.
+%\paco{Not sure I like the name superfluous. They are not superfluous at all...}
+%\asilata{How about~\defn{waypoints}?}
+%\paco{maybe we do not need a ``definition''. These points are already called ``intermediate'' in a couple of places}
 \end{proof}
 
 The goal of this paper is to prove the following statement, already proved for aligned points in~\cite{BapatPilaud} and for points in general position in~\cite{RoteSantosStreinu-polytope}.
@@ -475,60 +484,72 @@ The reduced wiggly complex~$\reducedWigglyComplex_P$ is isomorphic to the bounda
 \end{theorem}
 
 \cref{thm:polytope} implies in particular that~$\reducedWigglyComplex_P$ is a simplicial sphere of dimension~$n_\circ+2n_\bullet-4$, a result independently established in~\cite[Coro.~3.21]{BapatDeopurkarLicata}.
-Note that their proof proceeds via a deformation argument, describing how the wiggly complex varies under a small perturbation of the point set.
-By contrast, our approach gives a direct polytopal realization, but it depends on the fact that the reduced wiggly complex~$\reducedWigglyComplex_P$ is a simplicial pseudomanifold without boundary of dimension~$n_\circ+2n_\bullet-4$.
-We thus  sketch a direct proof of this fact, both to avoid reliance on~\cite[Coro.~3.21]{BapatDeopurkarLicata} and because we believe it offers useful geometric and combinatorial insight into the structure of the wiggly complex.
+Their approach proceeds via a deformation argument, describing how the wiggly complex varies under a small perturbation of the point set.
+By contrast, our proof gives a direct polytopal realization, but it relies on the fact that the reduced wiggly complex~$\reducedWigglyComplex_P$ is a simplicial pseudomanifold without boundary of dimension~$n_\circ+2n_\bullet-4$.
+We thus sketch a direct proof of this fact, both to avoid reliance on~\cite[Coro.~3.21]{BapatDeopurkarLicata} and because we believe it offers useful geometric and combinatorial insight into the structure of the wiggly complex.
 
 \begin{definition}
-Consider a wiggly dissection~$D$ of~$P$ (we actually implicitly consider a set of pairwise non-crossing representatives of the wiggly segments of~$D$).
+Consider a wiggly dissection~$D$ of~$P$ (we implicitly consider a set of pairwise non-crossing arcs representing the wiggly segments of~$D$).
 The wiggly segments of~$D$ separate the plane~$\R^2$ into connected components, whose closure we call \defn{wiggly cells}.
 We call \defn{external} cell the one outside the external wiggly segments, and \defn{internal} all other cells.
-Note that each internal wiggly cell~$C$ has an external boundary component (separating it from the external cell), and may have some internal boundary component.
-The \defn{corners} of~$C$ are the convex vertices along its boundary and the \defn{chains} of~$C$ are the pieces of its boundary between two consecutive corners.
+Note that each internal wiggly cell~$C$ has an outer boundary component (separating it from the external cell), and may or may not have some additional inner boundary components.
+
+We call \defn{corners} of~$C$ the convex vertices along its outer boundary and \defn{chains} of~$C$ the pieces of boundary between two consecutive corners. 
+Corners are counted with multiplicity, so that the number of corners and chains of $C$ is the same; e.g. a convex $n$-gon with an additional segment joining one of its vertices, say $p$, to an interior point, say $q$, is considered to have $n+1$ corners, since $p$ is found twice when traversing the outer boundary of the cell; one of its chains consists in traversing twice the segment with end-points $\{p,q\}$. 
+A cell may have only two corners, if its outer boundary consists of two compatible wiggly segments with the same end-points. We call such cells~\defn{digons}.
+
 A \defn{wiggly triangle} is a wiggly cell with $3$ corners and no internal boundary.
-A \defn{wiggly quadrangle} is a wiggly cell with $4$ corners and no internal boundary, or a wiggly digon with a single interior point.
+A \defn{wiggly quadrangle} is either a wiggly cell with $4$ corners and no internal boundary, or a wiggly digon with a single interior (isolated) point and no other internal boundary.
 \end{definition}
 
 \begin{proposition}
-Any wiggly dissection~$D$ of a set of $n$ points contains at most $2n-3$ wiggly segments and at most~$n-2$ internal wiggly cells.
-Moreover, the following assertions are equivalent:
+\label{prop:wigglyTriangulation}
+Let~$D$ be a wiggly dissection of~$P$.
+The following properties are equivalent:
 \begin{enumerate}[(i)]
-\item $D$ is an inclusion maximal wiggly dissection,
-\item all wiggly cells of~$D$ are wiggly triangles,
+\item $D$ is an inclusion maximal wiggly dissection of~$P$ (\ie, a facet of~$\extendedWigglyComplex_P$),
+\item all internal wiggly cells of~$D$ are wiggly triangles,
 \item $D$ has $n-2$ internal wiggly cells and is connected,
 \item $D$ has $2n-3$ wiggly segments.
 \end{enumerate}
 We then say that~$D$ is a \defn{wiggly triangulation}.
 \end{proposition}
 
-\begin{proof}[Proof sketch]
+\begin{proof}[Proof sketch]\paco{I think this is not a ``sketch'' (except perhaps for the isotopy part)}
+
 \para{(i) $\Rightarrow$ (ii)}
-Consider a wiggly cell~$C$ of a maximal wiggly dissection~$D$.
+Assume~$D$ is maximal and let~$C$ be a wiggly cell in it.
 Note that~$C$ has at least $2$ corners, and at least $3$ if it has no internal boundary.
 Consider now an arc~$\arc$ inside~$C$ between two corners of~$C$.
 Stretch~$\arc$ until you get a geodesic~$\arc'$ inside~$C$, and cut~$\arc'$ into subarcs at the points of~$P$ it contains.
 The resulting arcs are wiggly segments compatible with~$D$ (they are non-crossing with~$D$ because~$\arc$ was inside~$C$, and they are pointed with~$D$ because the endpoints of~$\arc$ are corners of~$C$).
-By maximality of~$D$, it implies that all these wiggly segments already belong to~$D$.
+By maximality of~$D$, all these wiggly segments introduced already belong to~$D$.
 In other words, the geodesic~$\arc$ is a chain of~$R$.
 This observation implies that~$C$ has precisely $3$ corners (otherwise, we have an arc joining two non consecutive corners of~$R$, thus not isotopic to a chain of~$R$) and no internal boundary component (otherwise there is a loop at a corner of~$R$ not isotopic to a chain of~$R$).
 In other words, $C$ is a wiggly triangle.
 
 \para{(ii) $\Rightarrow$ (iii)}
-Assume that all cells of a wiggly dissection~$D$ are wiggly triangles.
-Note that this implies in particular that~$D$ is connected (as otherwise some wiggly cell would have an internal connected component).
+Assume that all cells of~$D$ are wiggly triangles.
+This implies that~$D$ is connected (as otherwise some wiggly cell would have an internal connected component).
 Moreover, assume that $D$ has $n$ vertices, $m$ edges, $c$ internal cells, and~$a$ angles.
-Then $n-e+r=1$ (Euler's relation), $a = 2e$ (because the number of corners around each vertex is its degree) and $a = 3r + n$ (because each cell has at $3$ convex angles, and $D$ has precisely $n$ concave angles, since each vertex is pointed).
-We conclude that~$e = 2n-3$ and~$r = n-2$.
+Then $n-e+c=1$ (Euler's relation), $a = 2e$ (because the number of angles around each vertex equals its degree) and $a = 3c + n$ (because each cell has at $3$ convex angles, and $D$ has precisely $n$ concave angles, since each vertex is pointed).
+We conclude that~$e = 2n-3$ and~$c = n-2$.
 
 \para{(iii) $\Rightarrow$ (iv)}
-If~$D$ is connected and has~$n-2$ internal wiggly cells, then~$e = n + r - 1 = 2n - 3$ by Euler's relation.
+If~$D$ is connected and has~$n-2$ internal wiggly cells, then~$e = n + c - 1 = 2n - 3$ by Euler's relation.
 
 \para{(iv) $\Rightarrow$ (i)}
-Any wiggly dissection~$D$ is contained in an inclusion maximal wiggly dissection~$D'$.
+Let ~$D'$ be a maximal wiggly dissection containing~$D$.
 We have shown that (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (iv), so that~$D'$ has~$2n-3$ wiggly segments.
-We obtain that $D$ has at most $2n-3$ wiggly segments and at most~$n-2$ wiggly cells.
-Moreover, if~$D$ has $2n-3$ edges, the~$D = D'$ is inclusion maximal.
+Since~$D$ has $2n-3$ wiggly segments too,~$D = D'$ and is is inclusion maximal.
 \end{proof}
+
+Although we will not prove it, equality in the number of cells also implies~$D$ to be a wiggly triangulation except when~$P$ is contained in a line.\paco{added this comment}
+
+\paco{added this paragraph}
+A complex is~\defn{pure} if all its facets have the same dimension (equivalently, the same cardinality).
+\cref{prop:wigglyTriangulation} implies that both $\extendedWigglyComplex_P$ and $\reducedWigglyComplex_P$ are pure complexes, of dimensions $2n-4$ and $2n-4-n_\circ = 2n_\bullet + n_\circ -4$, respectively. 
+We now prove that $\reducedWigglyComplex_P$ is a~\defn{pseudo-manifold without boundary}, \ie it satisfies the folloing two properties: (i) for every facet $D$ in it and every wiggly segment $\arc\in D$ there is a unique $\arc' \ne \arc$ such that $D\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $D, D'$ are called  \defn{adjacent} if there are $\arc\in D$ and $\arc'\in D'$ such that $D\setminus \{\arc\}  = D'\setminus \{\arc'\}$.
 
 \begin{proposition}
 \label{prop:diagonals}
@@ -536,8 +557,8 @@ Any wiggly quadrangle~$Q$ admits precisely two wiggly diagonals, \ie wiggly segm
 \end{proposition}
 
 \begin{proof}[Proof sketch]
-If~$Q$ is a wiggly digon with a single interior point, then it contains precisely two arcs which are non crossing and not isotopic to the boundary (namely joining one of the corners to the interior point), and they are both compatible with~$Q$.
-Otherwise, the diagonals of~$Q$ are the two wiggly segments in the interior of~$Q$ along the geodesics obtained by stretching the two arcs joining the two pairs of opposite corners of~$Q$.
+If~$Q$ is a wiggly digon with a single interior point, then there are only two additional wiggly segments, namely joining one of the corners to the interior point, and they are both compatible with~$Q$.
+If~$Q$ has four corners and no interior boundary, the diagonals of~$Q$ are the two wiggly segments in the interior of~$Q$ along the geodesics obtained by stretching the two arcs joining opposite corners of~$Q$.
 \end{proof}
 
 \begin{definition}
@@ -559,16 +580,21 @@ The wiggly flip graph~$\wigglyFlipGraph_P$ is regular of degree~$n_\circ+2n_\bul
 \begin{proof}[Proof sketch]
 Consider an internal wiggly segment~$\arc$ in a wiggly triangulation~$T$ of~$P$.
 Let~$Q$ denote the wiggly quadrangle obtained by merging the two wiggly triangles incident to~$\arc$.
-By~\cref{prop:diagonals}, there are precisely two wiggly segments of~$P$ inside~$Q$ and compatible with~$Q$.
+By~\cref{prop:diagonals}, there is precisely one wiggly segment $\arc'\ne \arc$ of~$P$ inside~$Q$ and compatible with~$Q$.
 This proves that~$\wigglyFlipGraph_P$ is $(n_\circ+2n_\bullet-3)$-regular.
 
 Consider now an arbitrary order~$p_1, \dots, p_n$ of~$P$ such that~$p_i$ lies on the complement of the convex hull of~$\{p_1, \dots, p_{i-1}\}$ for all~$i \in [n]$.
-For all~$i \in [n]$, define inductively the wiggly triangulation~$T_i^\circ$ of~$P_i \eqdef \{p_1, \dots, p_i\}$ obtained from~$T_{i-1}^\circ$ by adding all external wiggly segments of~$P_i$.
+For each~$i \in [n]$, define inductively the wiggly triangulation~$T_i^\circ$ of~$P_i \eqdef \{p_1, \dots, p_i\}$ obtained from~$T_{i-1}^\circ$ by adding all external wiggly segments of~$P_i$.
 We prove by induction on~$i$ that any wiggly triangulation of~$P_i$ is connected by flips to~$T_i^\circ$.
 For any wiggly triangulation~$T_i$ of~$P_i$, consider the wiggly triangulation~$T_{i-1}$ obtained from~$T_i$ by flipping all internal wiggly segments incident to~$p_i$, and then deleting~$p_i$ and its two incident external wiggly segments.
 Then~$T_{i-1}$ is a wiggly triangulation of~$P_{i-1}$, which is connected by flips to~$T_{i-1}^\circ$ by induction.
-We conclude that~$T_i$ is connected by flip to~$T_i^\circ$.
+We conclude that~$T_i$ is connected by flips to~$T_i^\circ$.
 \end{proof}
+
+\begin{corollary}
+\label{coro:pseudo-manifold}
+The reduced wiggly complex $\reducedWigglyComplex_P$ is a pseudo-manifold without boundary of dimension $n_\circ+2n_\bullet-4$.
+\end{corollary}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
