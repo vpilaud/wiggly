@@ -330,7 +330,7 @@ Our main tool to show \cref{thm:main} is the following statement, proved in \cre
 \begin{theorem}
 \label{thm:regularLiftingVersion}
 Let~$\simplex$ be a connected $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
-let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R^{>0}$ be a \defn{height choice} for~$A$.
+let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be a \defn{height choice} for~$A$.
 Then the following are equivalent:
 \begin{enumerate}[(i)]
   %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
@@ -887,6 +887,86 @@ Then the following are equivalent:
   cannot be properly contained in one another, so $T = \simplex$.
 \end{proof}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+{\color{blue}
+\section{Realizing a simplicial complex}
+\label{sec:realization}
+
+\Paco{I am writing a direct proof of the realization theorem. Th idea would be to *only after the proof* relate it to regular triangulations}
+In this section we prove \cref{thm:regularLiftingVersion}, whose statement we now recall:
+
+\begin{theorem}
+Let~$\simplex$ be a $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
+let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be a \defn{height choice} for~$A$.
+Then the following are equivalent:
+\begin{enumerate}[(i)]
+  %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
+  \item The convex hull of the points~$\left\{\b{R}(\arc)/h(\arc) : \arc \in A\right\}$ is a simplicial $d$-polytope and $\simplex$ equals its boundary complex.
+  \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector
+  configuration~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$h$, that is,
+  \[
+    F = \set{\arc \in A}{\lambda(\arc) < 0},
+    \qquad
+    \sum_{\arc \in A} \lambda(\arc) \, \b{R}(\arc) = \b{0},
+    \qquad\text{and}\qquad
+    \sum_{\arc \in A} {\lambda(\arc)}{h(\arc)} < 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Consider the embedding $\b{R}'(\arc) := \b{R}(\arc)/h(\arc)$ and the height function $h'(\arc)=1$, for all $\arc\in A$. 
+  It is obvious that both of (i) and (ii) have the same status (true or false) when regarded for $\b{R}$ and $h$ and when regarded for  $\b{R}'$ and $h'$. 
+  (In part (ii), observe that $\lambda$ is a linear dependence in $\b{R}$ if and only if $\lambda':= \lambda\, h$ is a linear dependence in $\b{R}'$).
+  Hence, to simplify notation, in the rest of the proof we can assume without loss of generality that $h \equiv 1$.
+
+  Throughout the proof let $P=\conv\{\b{R}(\arc): \arc \in A\}$ and let $T$ be the simplicial complex on the vertex set $A\cup \{0\}$ obtained as the boundary of $P$.
+  (We will see that $P$ is necessarily simplicial, but for the time being we do not assume that and if $P$ is not simplicial we triangulate its boundary arbitrarily).
+
+  Assume (ii) first. We claim that $T$ contains no minimal non-face of $\simplex$. Put differently, that $\simplex\subset T$ and, in particular, $P$ is $d$-dimensional. Since two pseudo-manifolds of the same dimension cannot be properly contained in one another (e.g., because their adjacency graphs are both $d$-regular and connected) the claim implies $T= \simplex$. Since this happens for every refinement $T$ of $\partial P$, the claim implies that $\partial P$ had no proper refinements, so $P$ was simplicial to start with.
+
+  To prove the claim, let $F$ be a minimal non-face and let $\lambda$ be a dependence as in the statement, so in particular $\sum_{\arc\in A} \lambda(\arc) <0$.
+  Let $\lambda^-$ and $\lambda^+$ be the negative and positive parts of $\lambda$, so that they are nonnegative and respectively supported in $F$ and in $G:=\set{\arc \in A}{\lambda(\arc) > 0}$. If $G$ is empty (that is, if $\lambda$ was non-positive) then the origin is in the relative interior of $\b{R}(F)$, which implies the claim that $F$ is not a face in $T$. 
+  So, we assume that  $\sum_{p_i\in G} \lambda^-_i$ is positive. The condition $\sum_{i\in A} \lambda_i <0$ implies that $\sum_{q_j\in F} \lambda^-_j$ is positive too, and we assume without los of generality that $\sum_{q_j\in F} \lambda^-_j = 1$.
+
+  Let 
+\[
+x = \sum_{p_i\in G} \lambda^+_i \b R(p_i) = \sum_{q_j\in F} \lambda^-_j  \b R(q_j).
+\]
+  The condition $\sum_{q_j\in F} \lambda^-_j = 1$ implies that $x$ is in the relative interior of $\b{R} (F)$, while the condition  $0 <\sum_{q_j\in F} \lambda^-_j < 1$ implies that $x$ lies between the origin and the affine span of  $\b{R} (G)$.
+  In particular, $F$ cannot be a face in $T$ since its relative interior intersects the interior of $P$. 
+  
+  For the converse,  assume (i), that is, $\simplex=T$. This implies that $\{0\}$ is never used as a vertex in $T$; that is, $0$ is in the interior of $P$.
+  Let $F$ be a minimal non-face of $\simplex$ and choose an arbitrary non-zero vector $x\in \relint{\b{R}(F)}\subseteq \relint(P)$.
+  (If $\b{R}(F) =\{0\}$ then part (ii) is obvious, su we assume such an $x$ exists).
+  The ray from $0$ through $x$ crosses $\partial P$, hence there is a unique face $G\in T$ such that $x\in \relint{\b{R}(G)}$.
+
+  As $x\in \relint\cone{\b{R}(F)} \cap \relint\cone{\b{R}(G)}$, there are two conic combinations
+  \[
+    x = \sum_{p_i\in G} \lambda^+_i \b R(p_i) = \sum_{q_j\in F} \lambda^-_j  \b R(q_j),
+  \]
+  with all $\lambda^+_i, \lambda^-_j > 0$.
+  Moreover, since $x$ lies in the relative interior of $\conv (\b{R}(G) \cup \{0\})$, we have $\sum_{p_i\in G} \lambda^+_i < \sum_{q_j\in F} \lambda^-_j  =1$. 
+\paco{does this need a proof?}
+  
+  If $F\cap G = \emptyset$ then the linear dependence $\lambda:= \lambda^+ - \lambda^-$ satisfies the conditions in part(ii). 
+  If $F\cap G \ne \emptyset$ this is not obvious, because the coefficient in $\lambda$ of any element in $F\cap G$ may be both positive or negative (or zero).
+  To finish the proof we show that the vector $x$ can be chosen so that $F\cap G=\emptyset$.
+  
+  So, suppose that there is an $\arc\in F \cap G$. Then, subtract from both $\lambda^+(\arc)$ and $\lambda^-(\arc)$ the minimum of the two, so that one becomes zero. 
+  Denote $\mu^+$ and $\mu^-$ the new coefficient vectors obtained, so that we still have $\lambda= \mu^+- \mu^-$.
+  It is impossible for $\mu^-(\arc)$ to be zero, because then the negative part of $\lambda$ is an $F'$ \emph{strictly} contained in $F$, and the arguments in the first part of the proof would imply that $F'$ is a no n-face, contradicting minimality of $F$. 
+  Hence, we have $F'=F$ while $G':=\set{\arc \in A}{\mu(\arc) > 0}$ is strictly contained in $G$. 
+  Renormalize the dependence so that $\sum_{p_i\in F} \mu^-_i=1$ and choose
+\[  
+   x' = \sum_{p_i\in G'} \mu^+_i \b R(p_i) = \sum_{q_j\in F} \mu^-_j  \b R(q_j).
+\]
+  Everything we said above remains true, but we have reduced the cardinality of $G$.
+  We can repeat this process until $F$ and $G$ become disjoint.
+\end{proof}
+
+}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Classical rigidity}
