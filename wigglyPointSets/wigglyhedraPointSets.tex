@@ -598,12 +598,12 @@ The reduced wiggly complex $\reducedWigglyComplex_P$ is a pseudo-manifold withou
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%\section{Regular subdivisions and polytopal fans}
-%\label{sec:regularSubdivisions}
 
 
 {\color{blue}
 \section{Realizing a simplicial complex}
+%\section{Regular subdivisions and polytopal fans}
+\label{sec:regularSubdivisions}
 \label{sec:realization}
 
 \Paco{I am writing a direct proof of the realization theorem. The idea would be to *only after the proof* relate it to regular triangulations}
@@ -684,8 +684,8 @@ Let us relate~\cref{thm:realizationViaNonfaces} to the framework of regular tria
 
 \begin{definition}%[Regular triangulation of a vector set; see, \eg \cite{DeLoeraRambauSantos}]
 \label{def:lifting}
-  Let $\b{V}$ be a finite vector set in $\R^d$. A \defn{height function} for $A$ is a
-  function $h\in \R_{>0}^{\b{V}}$.
+  Let $\b{V}$ be a finite vector set in $\R^d$. A \defn{height function} for $\b{V}$ is a
+  map $h : {\b{V}} \to \R_{>0}$.
   The function $h$ induces a \defn{lifting} of $\b{V}$, which is the vector set $\b{V}^h \eqdef \set{(p, h(p))}{p\in \b{V}}\subset \R^{d+1}$; put differently,  
   $h$ assigns positive heights in $\R^{d+1}$ to  vectors of $\b{V}$.
   
@@ -694,10 +694,7 @@ Let us relate~\cref{thm:realizationViaNonfaces} to the framework of regular tria
 %\begin{definition}
 %  \label{def:lower-hull}
   %Let $A^h$ be a finite point set in $\R^{d+1}$. 
-  The \defn{lower hull} (resp. \defn{upper hull})
-  of $\b{V}^h$ is the geometric polyhedral fan given by the faces of $\cone \b{V}^h$
-  contained in some facet whose outward normal vector has a negative
-  (resp. positive) last coordinate.
+  The \defn{lower hull} of $\b{V}^h$ is the geometric polyhedral fan given by the faces of $\cone \b{V}^h$ contained in some facet whose outward normal vector has a negative last coordinate.
 %\end{definition}
 %
 %\begin{definition}
@@ -1189,7 +1186,7 @@ Then, for  $\epsilon$ sufficiently small,
 %\end{theorem}
 
 In fact, part (1) follows from (2) and the (obvious) fact that the $n_\circ$ external wiggly segments are independent. So, we only need to prove (2). 
-In the next two sections, we will apply the criterion of \cref{thm:regularLiftingVersion}\,(ii) to prove the following statement: we describe the linear dependences on the wiggly rigidity vectors of the minimal non-faces of the wiggly complex in \cref{sec:circuit}, and we exhibit the height function in \cref{sec:heightFunction}.
+In the next two sections, we will apply the criterion of \cref{thm:realizationViaNonfaces}\,(ii) to prove the following statement: we describe the linear dependences on the wiggly rigidity vectors of the minimal non-faces of the wiggly complex in \cref{sec:circuit}, and we exhibit the height function in \cref{sec:heightFunction}.
 For the moment, we gather in the end of this section some basic properties of our wiggly rigidity vectors.
 
 \begin{remark}
@@ -1409,7 +1406,7 @@ Hence, using~\cref{lemma:spanning} again, $\Comp^\epsilon(P)$ together with $\{ 
 \section{A self-stress for each minimal non-face in the wiggly complex}
 \label{sec:circuit}
 
-The goal of this section is to construct a linear dependence as in \cref{thm:regularLiftingVersion}\,(ii) for each minimal non-face of the wiggly complex~$\reducedWigglyComplex_P$. In our context, linear dependences are self-stresses among the wiggly rigidity vectors.
+The goal of this section is to construct a linear dependence as in \cref{thm:realizationViaNonfaces}\,(ii) for each minimal non-face of the wiggly complex~$\reducedWigglyComplex_P$. In our context, linear dependences are self-stresses among the wiggly rigidity vectors.
 
 In what follows a dependence or, more generally, a linear combination of wiggly rigidity vectors in a configuration $P$ (\ie a stress), will be represented as its vector of coefficients in $\R^{\wigglySegments(P)}$. Every such vector $D$ decomposes uniquely as $D=D^+ - D^-$ where $D^+$ and $D^-$ are nonnegative and have disjoint supports. We call~$D^+$ and~$D^-$ the \defn{positive} and \defn{negative} parts of $D$.
 %Let $D$ be such a vector. By forgetting the $L$ and $R$ in each wiggly segment $(p,q,L,R)$, any such $D$ induces also a vector $D_{\lon} \in \R^{\binom{P}{2}}$. More explicitly, the map $D \mapsto D_{\lon}$ is a linear projection that adds together the coefficients of $D$ according to the end-points of their wiggly segments. 
@@ -1786,7 +1783,7 @@ giving us the desired $D'$.
 \section{A suitable height function}
 \label{sec:heightFunction}
 
-In this section, we exhibit a height function~$h$ satisfying the conditions of \cref{thm:regularLiftingVersion}\,(ii) for the linear dependences described in \cref{sec:circuit}.
+In this section, we exhibit a height function~$h$ satisfying the conditions of \cref{thm:realizationViaNonfaces}\,(ii) for the linear dependences described in \cref{sec:circuit}.
 This function depends on a real parameter~$\zeta \in \R$ and on two points~$a,b \in \R^2$, whose choices will be discussed a posteriori.
 It is obtained as the sum of two functions~$\hzeta = \hlong + \zeta\htrans$, where~$\hlong$ handles the longitudinal part of the dependence and was already defined in~\cite{RoteSantosStreinu-polytope} while~$\htrans$ handles the transversal part of the dependence.
 
