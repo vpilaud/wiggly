@@ -601,6 +601,88 @@ The reduced wiggly complex $\reducedWigglyComplex_P$ is a pseudo-manifold withou
 \section{Regular subdivisions and polytopal fans}
 \label{sec:regularSubdivisions}
 
+
+{\color{blue}
+\section{Realizing a simplicial complex}
+\label{sec:realization}
+
+\Paco{I am writing a direct proof of the realization theorem. The idea would be to *only after the proof* relate it to regular triangulations}
+In this section we prove \cref{thm:regularLiftingVersion}, whose statement we now recall:
+
+\begin{theorem}
+Let~$\simplex$ be a $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
+let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be a \defn{height choice} for~$A$.
+Then the following are equivalent:
+\begin{enumerate}[(i)]
+  %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
+  \item The convex hull of the points~$\left\{\b{R}(\arc)/h(\arc) : \arc \in A\right\}$ is a simplicial $d$-polytope with the origin in its interior and $\simplex$ equals its boundary complex.
+  \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector
+  configuration~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$h$, that is,
+  \[
+    F = \set{\arc \in A}{\lambda(\arc) < 0},
+    \qquad
+    \sum_{\arc \in A} \lambda(\arc) \, \b{R}(\arc) = \b{0},
+    \qquad\text{and}\qquad
+    \sum_{\arc \in A} {\lambda(\arc)}{h(\arc)} < 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  We first show that there is no loss of generality in assuming $h \equiv 1$.  
+  For this, consider the embedding $\b{R}'(\arc) := \b{R}(\arc)/h(\arc)$ and the height function $h'(\arc)=1$, for all $\arc\in A$. 
+  It is obvious that both of (i) and (ii) have the same status (true or false) when regarded for $\b{R}$ and $h$ and when regarded for  $\b{R}'$ and $h'$. 
+  (In part (ii), observe that $\lambda$ is a linear dependence in $\b{R}$ if and only if $\lambda':= \lambda\, h$ is a linear dependence in $\b{R}'$).
+
+  Hence, to simplify notation, in the rest of the proof we assume that $h \equiv 1$.
+  Throughout the proof let $P=\conv\{\b{R}(\arc): \arc \in A\}$ and let $T$ be the simplicial complex on the vertex set $A\cup \{0\}$ obtained as the boundary of $P$.
+  (We will see that part (ii) also implies that $P$ is simplicial; but for the time being, if $P$ is not simplicial then let $T$ be an arbitrarily triangulation of its boundary).
+
+  Assume (ii) first. We claim that $T$ contains no minimal non-face of $\simplex$. Put differently, that $\simplex\subset T$ and, in particular, $P$ is $d$-dimensional. Since two pseudo-manifolds of the same dimension cannot be properly contained in one another (e.g., because their adjacency graphs are both $d$-regular and connected) the claim implies $T= \simplex$. Since this happens for every refinement $T$ of $\partial P$, the claim implies that $\partial P$ had no proper refinements, so $P$ was simplicial to start with. $\zero$ lies in the interior of $P$ since $T$ does not use it as a vertex, 
+
+  To prove the claim, let $F$ be a minimal non-face and let $\lambda$ be a dependence as in the statement, so in particular $\sum_{\arc\in A} \lambda(\arc) <0$.
+  Let $G:=\set{\arc \in A}{\lambda(\arc) > 0}$. If $G$ is empty (that is, if $\lambda$ was non-positive) then the origin is in the relative interior of $\b{R}(F)$, which implies the claim that $F$ is not a face in $T$. 
+  So, we assume that  $\lambda^+:=\sum_{\arc\in G} \lambda(\arc)$ is positive. The condition $\sum_{i\in A} \lambda_i <0$ implies that $\lambda^-:=\sum_{\arc\in F} \lambda(\arc)$ is positive too, and that $0 < \lambda^+ < - \lambda^-$.
+  Let 
+\[
+x^+ = \frac{1}{\lambda^+}\sum_{\arc\in G} \lambda(\arc) \b R(\arc), \
+\qquad
+x^- = \frac{1}{\lambda^-}\sum_{\arc\in F} \lambda(\arc)  \b R(\arc),
+\]
+  which lie, respectively, in $\relint{\b{R}(F)}$ and $\relint{\b{R}(G)}$. 
+  We have that $\lambda^+ x^+ = - \lambda^- x^-$, so the inequalities $0 < \lambda^+ < - \lambda^-$ imply that $x^-$ lies in the relative interior of the segment $[\zero,x^+]$.
+  Then, $F$ cannot be a face in $T$ since its relative interior intersects the interior of $P$. 
+  
+  To prove that (i) implies (ii),  assume $\simplex=T$.
+  Let $F$ be a minimal non-face of $\simplex$ and choose an arbitrary non-zero vector $x^-\in \relint\conv{\b{R}(F)}\subseteq \relint(P)$.
+  (We assume such an $x$ exists since otherwise $\b{R}(F) =\{\zero\}$ and part (ii) is obvious).
+  The ray from $\zero$ through $x^-$ crosses $\partial P$ at a point $x^+ = k x^-$ with $k>1$, and there is a unique face $G\in T$ such that $x^+\in \relint\conv{\b{R}(G)}$.
+
+  As $x^-\in \relint\conv{\b{R}(F)}$ and $x^+ = k x^- \relint\conv{\b{R}(G)}$, there are two conic combinations
+  \[
+    x^- = \sum_{\arc\in F} \lambda(\arc) \b R(\arc) = \sum_{\arc\in G} \mu(\arc)  \b R(\arc),
+  \]
+  with all $\lambda(\arc), \mu(\arc) > 0$ and $ \sum_{\arc\in F} \lambda(\arc) =1$, $ \sum_{\arc\in G} \mu(\arc) =\tfrac1k <1$.
+  
+  If $F\cap G = \emptyset$ then the linear dependence $ \mu- \lambda$ satisfies the conditions in part(ii). 
+  If $F\cap G \ne \emptyset$ this is not obvious, because the coefficient of it on an element in $F\cap G$ may be positive or negative (or zero).
+  To finish the proof we show that the vector $x^-\in \relint\conv(\b R(F)$ can be chosen so that $F\cap G=\emptyset$.
+  
+  For this, suppose that $x^-\in \relint\conv(\b R(F)$ is chosen so that $G$ is as small as possible, but still there is an $\arc\in F \cap G$. Then, subtract from both $\lambda(\arc)$ and $\mu(\arc)$ the minimum of the two, so that one becomes zero. 
+  Denote $\lambda'$ and $\mu'$ the new coefficient vectors obtained, so that we have $\mu-\lambda= \mu' - \lambda'$.
+  It is impossible for $\lambda'(\arc)$ to be zero, because then the negative part of $\mu'- \lambda'$ is a certain $F'$ \emph{strictly} contained in $F$, and the arguments in the first part of the proof would imply that $F'$ is a not a face, contradicting minimality of $F$. 
+  Hence, we have $F'=F$ while $G':=\set{\arc \in A}{\mu'(\arc) > 0}$ is strictly contained in $G$. 
+  Renormalize the dependence so that $\sum_{\arc\in F} \lambda'(\arc)=1$ and choose
+\[  
+   x' = \sum_{\arc\in G'} \mu' \b R(\arc) = \sum_{\arc\in F} \lambda'  \b R(\arc).
+\]
+  Everything we said above for $x^-$ remains true for $x'$, but we have reduced the cardinality of $G$ to $G'$, contradicting the minimality of $G$.
+\end{proof}
+}
+
+\subsection{Old version}
+
+
 In this section we review the main results about regular triangulations, and their relation to polytopality, in the spritit of \cite[Chapter 9]{DeLoeraRambauSantos}. 
 %For this, we need to distinguish between \defn{points} and \defn{vectors}. Both are elements of $\R^d$, but in the case of points  we regard  $\R^d$ as an affine space and in the second case as a vector space.
 \paco{the point set is $A$, not $V$. some occurences may still need change}
