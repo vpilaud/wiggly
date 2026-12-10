@@ -549,7 +549,7 @@ Although we will not prove it, equality in the number of cells also implies~$D$ 
 \paco{added this paragraph}
 A complex is~\defn{pure} if all its facets have the same dimension (equivalently, the same cardinality).
 \cref{prop:wigglyTriangulation} implies that both $\extendedWigglyComplex_P$ and $\reducedWigglyComplex_P$ are pure complexes, of dimensions $2n-4$ and $2n-4-n_\circ = 2n_\bullet + n_\circ -4$, respectively. 
-We now prove that $\reducedWigglyComplex_P$ is a~\defn{pseudo-manifold without boundary}, \ie it satisfies the folloing two properties: (i) for every facet $D$ in it and every wiggly segment $\arc\in D$ there is a unique $\arc' \ne \arc$ such that $D\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $D, D'$ are called  \defn{adjacent} if there are $\arc\in D$ and $\arc'\in D'$ such that $D\setminus \{\arc\}  = D'\setminus \{\arc'\}$.
+We now prove that $\reducedWigglyComplex_P$ is a~\defn{pseudo-manifold without boundary}, \ie it satisfies the following two properties: (i) for every facet $D$ in it and every wiggly segment $\arc\in D$ there is a unique $\arc' \ne \arc$ such that $D\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $D, D'$ are called  \defn{adjacent} if there are $\arc\in D$ and $\arc'\in D'$ such that $D\setminus \{\arc\}  = D'\setminus \{\arc'\}$.
 
 \begin{proposition}
 \label{prop:diagonals}
@@ -755,6 +755,14 @@ In the case when $\cone \b{V} = \R^d$, the regular subdivisions of $\b{V}$ coinc
    Let $\b{V}\subset \R^d$ be a finite vector set with $\cone\b{V} = \R^d$
    Then, the regular subdivision of $\b{V}$ obtained with a certain \defn{height choice}  $h\in \R^{\b{V}}$ coincides, as a polyhedral complex, with the convex hull of the vector configurarion $\set{p/h(p)}{ p \in \b{V}}$.
 \end{lemma}
+\David{
+  I don't think this is the right statement (the dimensions don't match).
+  The way in which height can be exchanged by the inverse of scaling is, if you have an affine
+  point configuration $\b{A} \subset \R^d$, its height triangulation given by $h$ coincides with
+  the scaling triangulation of any homogenization of $\b{A}$ (e.g., $(\b{A}, \b{1})$) in $\R^{d+1}$
+  given by $\frac{1}{h}$.
+  One definition is for affine point configurations, while the other is for vector configurations.}
+  
 %\begin{proof}
 %\paco{The book does only the case $f\equiv h \equiv 1$.}
 %   To make our arguments clearer,
