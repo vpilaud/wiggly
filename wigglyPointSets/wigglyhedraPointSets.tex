@@ -755,6 +755,14 @@ In the case when $\cone \b{V} = \R^d$, the regular subdivisions of $\b{V}$ coinc
    Let $\b{V}\subset \R^d$ be a finite vector set with $\cone\b{V} = \R^d$
    Then, the regular subdivision of $\b{V}$ obtained with a certain \defn{height choice}  $h\in \R^{\b{V}}$ coincides, as a polyhedral complex, with the convex hull of the vector configurarion $\set{p/h(p)}{ p \in \b{V}}$.
 \end{lemma}
+\David{
+  I don't think this is the right statement (the dimensions don't match).
+  The way in which height can be exchanged by the inverse of scaling is, if you have an affine
+  point configuration $\b{A} \subset \R^d$, its height triangulation given by $h$ coincides with
+  the scaling triangulation of any homogenization of $\b{A}$ (e.g., $(\b{A}, \b{1})$) in $\R^{d+1}$
+  given by $\frac{1}{h}$.
+  One definition is for affine point configurations, while the other is for vector configurations.
+}
 %\begin{proof}
 %\paco{The book does only the case $f\equiv h \equiv 1$.}
 %   To make our arguments clearer,
