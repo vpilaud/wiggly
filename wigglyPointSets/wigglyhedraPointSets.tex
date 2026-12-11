@@ -270,8 +270,10 @@ See \cref{sec:wigglyComplex} for details, and \cref{fig:wigglyComplexSquarre,fig
 
 
 
-The wiggly complex was introduced for arbitrary point sets in~\cite{BapatDeopurkarLicata,BapatPilaud-wigglyaligned}, where wiggly segments were called~\defn{pseudo-straight} segments.\paco{They prove the wiggly complex to be a sphere, right?}
-Their motivations from stability conditions in representation theory are briefly presented in \cref{sec:repth} and one of their main results is that $\extendedWigglyComplex_P$ and~$\reducedWigglyComplex_P$ are respectively a topological ball and sphere~\cite[Coro.~3.21]{BapatDeopurkarLicata}.
+The wiggly complex was introduced for arbitrary point sets in~\cite{BapatDeopurkarLicata,BapatPilaud-wigglyaligned}, where wiggly segments were called~\defn{pseudo-straight} segments.
+Their motivations from stability conditions in representation theory are briefly presented in \cref{sec:repth}.
+One of their main results is that $\extendedWigglyComplex_P$ and~$\reducedWigglyComplex_P$ are respectively a topological ball and sphere~\cite[Coro.~3.21]{BapatDeopurkarLicata}.
+Their proof starts perturbing the point set into general position (where the complex is known to be a polytopal sphere by~\cite{RoteSantosStreinu-polytope}) and them uses a deformation argument.
 This general definition extends three particular relevant situations which appeared before in the literature:
 \begin{itemize}
 \item  When~$P$ is in convex position, the wiggly complex is the simplicial \defn{associahedron}.
@@ -326,9 +328,12 @@ For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedW
 \end{theorem}
 
 Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent of the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
+\paco{moved def of pseudomanifold here}
+Recall that a~\defn{pseudomanifold} is a pure-dimensional simplicial complex $\Delta$ with the following two properties: (i) for every facet $F$ in $\Delta$ and every $\arc\in F$ there is at most one $\arc' \ne \arc$ such that $F\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $F, F'$ are called  \defn{adjacent} if there are $\arc\in F$ and $\arc'\in F'$ such that $F\setminus \{\arc\}  = F'\setminus \{\arc'\}$. The ridges  $F\setminus \{\arc\}$ for which the $\arc'$ does not exist form the \defn{boundary} of $\Delta$, if $\Delta$ is said \defn{without boundary} if $\arc'$ always exists.
+
 
 \begin{theorem}
-\label{thm:realizationViaNonfaces}
+\label{thm:realizationViaNonfaces_intro}
 Let~$\simplex$ be a $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
 let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be a \defn{height choice} for~$A$.
 Then the following are equivalent:
@@ -348,12 +353,12 @@ Then the following are equivalent:
 \end{theorem}
 
 The paper is organized as follows.
-In \cref{sec:wigglyComplex}, we properly define the wiggly complex, describe its minimal non-faces, and sketch a direct proof that the reduced wiggly complex is a simplicial sphere (this result was also proved in~\cite[Coro.~3.21]{BapatDeopurkarLicata} using a deformation argument).
-In \cref{sec:regularSubdivisions}, we recall classical notions of regular triangulations of vector configurations and prove \cref{thm:realizationViaNonfaces}.
+In \cref{sec:wigglyComplex}, we properly define the wiggly complex, describe its minimal non-faces, and sketch a proof that the reduced wiggly complex is a pseudomanifold without boundary (this result also follows from~\cite[Coro.~3.21]{BapatDeopurkarLicata}, where the complex is proved to be a sphere).
+In \cref{sec:regularSubdivisions}, we recall classical notions of regular triangulations of vector configurations and prove \cref{thm:realizationViaNonfaces_intro}.
 In \cref{sec:rigidity}, we recall basic notions of rigidity theory of frameworks and prove basic properties concerning self-stresses and equilibrium loads.
 In \cref{sec:wigglyRigidity}, we motivate and introduce the rigidity vectors of wiggly segments, and establish some of their basic properties.
-In \cref{sec:circuit}, we construct a linear dependence as in \cref{thm:realizationViaNonfaces}\,(ii) for each minimal non-face of the wiggly complex.
-In~\cref{sec:heightFunction}, we exhibit a height function~$h$ satisfying the conditions of \cref{thm:realizationViaNonfaces}\,(ii) for the linear dependences described in \cref{sec:circuit}.
+In \cref{sec:circuit}, we construct a linear dependence as in \cref{thm:realizationViaNonfaces_intro}\,(ii) for each minimal non-face of the wiggly complex.
+In~\cref{sec:heightFunction}, we exhibit a height function~$h$ satisfying the conditions of \cref{thm:realizationViaNonfaces_intro}\,(ii) for the linear dependences described in \cref{sec:circuit}.
 Finally, in \cref{sec:repth}, we briefly survey the representation theory motivations of the wiggly complex of arbitrary point sets.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -379,8 +384,8 @@ We denote by $\wigglySegments(P)$ the set of all wiggly segments in $P$. If $P$ 
 
 
 An \defn{external} wiggly segment is one of the form~$(p, q, L, \varnothing)$ where $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order. All other wiggly segments are \defn{internal}.
-\paco{later I  define \defn{semi-external segments}. Should these be here?}
-\vincent{Yes, it would make sense. Even if we would need to recall it there anyway.}
+Less important, but needed in~\cref{sec:wigglyRigidity}, are the \defn{semi-external} wiggly segments, defined as those of the form $(p, q, L, R)$ where $(p, q, L\cup R, \varnothing)$ is external.
+\paco{defined semi-external segments}. 
 \end{definition}
 
 \begin{definition}
@@ -544,12 +549,10 @@ We have shown that (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (iv)
 Since~$D$ has $2n-3$ wiggly segments too,~$D = D'$ and is is inclusion maximal.
 \end{proof}
 
-Although we will not prove it, equality in the number of cells also implies~$D$ to be a wiggly triangulation except when~$P$ is contained in a line.\paco{added this comment}
+Although we will not prove it, equality in the number of cells also implies~$D$ to be a wiggly triangulation except when~$P$ is contained in a line.
 
-\paco{added this paragraph}
-A complex is~\defn{pure} if all its facets have the same dimension (equivalently, the same cardinality).
 \cref{prop:wigglyTriangulation} implies that both $\extendedWigglyComplex_P$ and $\reducedWigglyComplex_P$ are pure complexes, of dimensions $2n-4$ and $2n-4-n_\circ = 2n_\bullet + n_\circ -4$, respectively. 
-We now prove that $\reducedWigglyComplex_P$ is a~\defn{pseudo-manifold without boundary}, \ie it satisfies the following two properties: (i) for every facet $D$ in it and every wiggly segment $\arc\in D$ there is a unique $\arc' \ne \arc$ such that $D\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $D, D'$ are called  \defn{adjacent} if there are $\arc\in D$ and $\arc'\in D'$ such that $D\setminus \{\arc\}  = D'\setminus \{\arc'\}$.
+We now prove that $\reducedWigglyComplex_P$ is a~\defn{pseudomanifold without boundary}.
 
 \begin{proposition}
 \label{prop:diagonals}
@@ -592,24 +595,24 @@ We conclude that~$T_i$ is connected by flips to~$T_i^\circ$.
 \end{proof}
 
 \begin{corollary}
-\label{coro:pseudo-manifold}
-The reduced wiggly complex $\reducedWigglyComplex_P$ is a pseudo-manifold without boundary of dimension $n_\circ+2n_\bullet-4$.
+\label{coro:pseudomanifold}
+The reduced wiggly complex $\reducedWigglyComplex_P$ is a pseudomanifold without boundary of dimension $n_\circ+2n_\bullet-4$.
 \end{corollary}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 
-{\color{blue}
 \section{Realizing a simplicial complex}
 %\section{Regular subdivisions and polytopal fans}
 \label{sec:regularSubdivisions}
 \label{sec:realization}
 
-\Paco{I am writing a direct proof of the realization theorem. The idea would be to *only after the proof* relate it to regular triangulations}
-In this section we prove \cref{thm:realizationViaNonfaces}, whose statement we now recall:
+\Paco{Wrote a direct proof of the realization theorem. Only after the proof I relate it to regular triangulations}
+In this section we prove \cref{thm:realizationViaNonfaces_intro}, whose statement we now recall:
 
 \begin{theorem}
+\label{thm:realizationViaNonfaces}
 Let~$\simplex$ be a $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
 let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be an assignment of a positive number for each element of~$A$.
 Then the following are equivalent:
@@ -638,7 +641,7 @@ Then the following are equivalent:
   Throughout the proof let $P=\conv\set{\b{R}(\arc)}{ \arc \in A}$ and let $T$ be the simplicial complex on the vertex set $A\cup \{0\}$ obtained as the boundary of $P$.
   (We will see that part (ii) also implies that $P$ is simplicial; but for the time being, if $P$ is not simplicial then let $T$ be an arbitrarily triangulation of its boundary).
 
-  Assume (ii) first. We claim that $T$ contains no minimal non-face of $\simplex$. Put differently, that $\simplex\subset T$ and, in particular, $P$ is $d$-dimensional. Since two pseudo-manifolds of the same dimension cannot be properly contained in one another (e.g., because their adjacency graphs are both $d$-regular and connected) the claim implies $T= \simplex$. Since this happens for every refinement $T$ of $\partial P$, the claim implies that $\partial P$ had no proper refinements, so $P$ was simplicial to start with. $\zero$ lies in the interior of $P$ since $T$ does not use it as a vertex, 
+  Assume (ii) first. We claim that $T$ contains no minimal non-face of $\simplex$. Put differently, that $\simplex\subset T$ and, in particular, $P$ is $d$-dimensional. Since two pseudomanifolds of the same dimension cannot be properly contained in one another (e.g., because their adjacency graphs are both $d$-regular and connected) the claim implies $T= \simplex$. Since this happens for every refinement $T$ of $\partial P$, the claim implies that $\partial P$ had no proper refinements, so $P$ was simplicial to start with. $\zero$ lies in the interior of $P$ since $T$ does not use it as a vertex, 
 
   To prove the claim, let $F$ be a minimal non-face and let $\lambda$ be a dependence as in the statement, so in particular $\sum_{\arc\in A} \lambda(\arc) <0$.
   Let $G\eqdef\set{\arc \in A}{\lambda(\arc) > 0}$. If $G$ is empty (that is, if $\lambda$ was non-positive) then the origin is in the relative interior of $\b{R}(F)$, which implies the claim that $F$ is not a face in $T$. 
@@ -678,9 +681,13 @@ x^- = \frac{1}{\lambda^-}\sum_{\arc\in F} \lambda(\arc)  \b R(\arc),
 \]
   Everything we said above for $x^-$ remains true for $x'$, but we have reduced the cardinality of $G$ to $G'$, contradicting the minimality of $G$.
 \end{proof}
-}
 
-Let us relate~\cref{thm:realizationViaNonfaces} to the framework of regular triangulations and their relation to polytopality, in the spritit of \cite[Chapter 9]{DeLoeraRambauSantos}. 
+We now relate~\cref{thm:realizationViaNonfaces} to the framework of regular triangulations and their relation to polytopality, in the spritit of \cite[Chapter 9]{DeLoeraRambauSantos}. 
+Let $\b{V}$ be a finite vector set in $\R^d$.
+A \defn{polyhedral subdivision} of $\b{V}$, in the sense of  \cite{DeLoeraRambauSantos} is a simplicial fan $T$ geometrically subdividing $\cone(\b{R})$ into cones with all its rays generated by elements of $\b{R}$. 
+We can unambiguously refer to each cone in the fan by the subset of $\b{R}$ generating it, so the subdivision $T$ is given as a collection of subsets of $\b{R}$ satisfying certain properties.
+If all the cones are simplicial then $T$ is closed under taking subsets, that is, it is a simplicial complex with vertex set $\b{V}$.
+In this case we call $T$ a \defn{triangulation} of $\b{V}$.
 
 \begin{definition}%[Regular triangulation of a vector set; see, \eg \cite{DeLoeraRambauSantos}]
 \label{def:lifting}
@@ -700,18 +707,13 @@ Let us relate~\cref{thm:realizationViaNonfaces} to the framework of regular tria
 %\begin{definition}
 %  \label{def:regular-subdivision}
   %Let $A$ be a finite point set in $\R^d$. 
-  An abstract polyhedral complex $T$ with
-  vertex set $\b{V}$ is a regular subdivision of $\b{V}$ if it can be realized as the lower hull
-  of a lifting of $\b{V}^h$ for some lifting function $h$.
-  When $T$ is simplicial, it is called a \defn{regular triangulation}.
+  A subdivision $T\subset 2^{\b{V}}$ of $\b{V}$ is \defn{regular} if (under the natural bijection between $\b{V}$ and $\b{V}^h$) it equals the lower hull of a lifting of $\b{V}^h$ for some height function $h$. 
+  In this case we say that $T$ is the regular subdivision with height function $h$.
   %, and we will denote it by $\simplex$.
 \end{definition}
 
-% In a regular subdivision, we say that non-faces are \defn{above} faces of the triangulation
-% because they are with respect to the projection that forgets the height when embedded in
-% the lifting.
-
-In the case when $\cone \b{V} = \R^d$, the regular subdivisions of $\b{V}$ coincide with the polytopes that can obtained as the convex hulls of vector sets obtained from $\b{V}$ by positive scaling of its elements. More precisely:
+Recall that a vector set $ \b{V}$ is called \defn{totally cyclic} if $\cone \b{V} = \R^d$ and \defn{acyclic} if $\b{V}$ is contained in an open linear halfspace. 
+For totally cyclic configurations, regular subdivisions coincide with the (face posets of) polytopes that can obtained as the convex hulls of positive scaling of $\b{V}$. More precisely:
 
 %through homogenization.
 %\david{new notation for homogenization: $\tilde x$}
@@ -752,18 +754,10 @@ In the case when $\cone \b{V} = \R^d$, the regular subdivisions of $\b{V}$ coinc
 %\david{new lemma}
 \begin{lemma}[{\cite[Corollary 9.5.3]{DeLoeraRambauSantos}}]
    \label{lemma:point-triangulation-as-vector-triangulation}
-   Let $\b{V}\subset \R^d$ be a finite vector set with $\cone\b{V} = \R^d$
-   Then, the regular subdivision of $\b{V}$ obtained with a certain \defn{height choice}  $h\in \R^{\b{V}}$ coincides, as a polyhedral complex, with the convex hull of the vector configurarion $\set{p/h(p)}{ p \in \b{V}}$.
+   Let $\b{V}\subset \R^d$ be a totally cyclic vector set.
+   Then, the regular subdivision of $\b{V}$ obtained with a certain height function  $h\in \R^{\b{V}}$ coincides, as a polyhedral complex, with the convex hull of the point set $\set{p/h(p)}{ p \in \b{V}}$.
 \end{lemma}
-\David{
-  I don't think this is the right statement (the dimensions don't match).
-  The way in which height can be exchanged by the inverse of scaling is, if you have an affine
-  point configuration $\b{A} \subset \R^d$, its height triangulation given by $h$ coincides with
-  the scaling triangulation of any homogenization of $\b{A}$ (e.g., $(\b{A}, \b{1})$) in $\R^{d+1}$
-  given by $\frac{1}{h}$.
-  One definition is for affine point configurations, while the other is for vector configurations.}
- \Paco{What we do is sort of correct but it needs to be explained better. In definition 18 we are looking at triangulations of a *vector configuration*} 
-  
+
 %\begin{proof}
 %\paco{The book does only the case $f\equiv h \equiv 1$.}
 %   To make our arguments clearer,
@@ -815,163 +809,59 @@ In the case when $\cone \b{V} = \R^d$, the regular subdivisions of $\b{V}$ coinc
 %   this ray among all potential faces.
 %\end{proof}
 
-This lemma shows that what we are doing in \cref{thm:realizationViaNonfaces} is simply characterizing via the conditions in part (ii) the regular triangulation of $\b{V}\eqdef\b{R}(A)$ obtained by a height function $h:A \to \R_{>0}$.
+Hence,~\cref{thm:realizationViaNonfaces} can be extended as follows:
 
-%both notions of regular subdivisions are equivalent, however,
-%the notion for vectors is more general in the sense that it also applies to
-%cyclic sets of vectors (spanning a non-trivial lineality space),
-%which cannot be dehomogenized.
-%
-%It is clear that when a finite set of vectors $R$ is totally cyclic,
-%\ie its cone spans $\R^{d+1}$, all of its regular subdivisions are complete fans,
-%and its regular triangulations are simplicial spheres.
-%As we aim to realize one such simplicial sphere, this is the notion that we will use.
+\begin{corollary}
+\label{coro:thm:realizationViaNonfaces}
+In the conditions of~\cref{thm:realizationViaNonfaces} properties (i) and (ii) are also equivalent to:
+\begin{enumerate}[(i)]
+\item[(iii)]   $\b{R}$ is totally cyclic and $\simplex$ is the regular triangulation of it with height function $h$. 
+\end{enumerate}
+\end{corollary}
 
-% In this setting, we say that non-faces of a regular triangulation are \defn{below}
-% faces of the subdivision because, in every direction, a face is further from the
-% origin than non-faces when embedded in the length choice.
+\David{
+  I don't think this is the right statement (the dimensions don't match).[...]}
+ \Paco{It was correct but not very clear. Explained things better.} 
+  
+We now want to extend this setting to acyclic vector sets (and to vector sets that are neither acyclic nor totally cyclic). The definition of regular subdivisions/triangulations remains the same, but the convex hull characterization needs to be modified since the convex hull of an acyclic configuration has $\zero$ as a vertex, while $\zero$ does not appear as a vertex in subdivisions of $\b(V)$. For this we introduce the following definition:
 
+\begin{defn}
+Let $\b{V}\subset \R^d$ be a vector set. The \emph{outer hull} of $\b(V)$ is the polyhedral subdivision of $\b{V}$ given as the part of the face poset of $\conv(\b(V))$ consisting of faces not containing $\zero$.
+\end{defn}
 
-%Thus, proving that a fan is polytopal is the same as proving that it is a regular subdivision. The next result is our key way of showing that:
+With this definition, \cref{thm:realizationViaNonfaces}  holds for arbitrary vector sets, as follows:
 
-% \David{Lifting version of the theorem, we prefer the scaling version below}
-% \begin{theorem}
-%  Let~$\simplex$ be a connected $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
-%  let~$\b{V} : A \to \R^d$ be a vector embedding and let~$f : A \to \R^+$ be a height function.
-%  Then the following are equivalent:
-%  \begin{itemize}
-%    %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
-%    \item $\simplex$ is the boundary complex of the conical hull of the vectors~$(\b{R}(a), f(a))$ for all~$a \in A$,
-%    \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector embedding~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$f$, that is,
-%    \[
-%      F = \set{a \in A}{\lambda(a) < 0},
-%      \qquad
-%      \sum_{a \in A} \lambda(a) \, \b{R}(a) = \b{0},
-%      \qquad\text{and}\qquad
-%      \sum_{a \in A} \lambda(a) \, f(a) < 0.
-%    \]
-%  \end{itemize}
-% \end{theorem}
-%
-%\begin{proof}
-%  %\paco{revisar que est\'a claro cuando se consideran $T$ y $\simplex$ como ``complejos simpliciales abstractos'' y cuando como abanico y complejo simplicial geométrico, respectivamente}
-%  Let $T$ be the regular triangulation of $\b{R}(V)$ given by the height function $f$.
-%  %That is, $T$ is a simplicial complex which embedded geometrically on $\b{R}(V)$ forms a simplicial fan covering $\cone(\b{R}(V))$.
-%
-%  Assume $\simplex=T$; that is, $\Delta$ is the lower convex hull of the points~$(\b{R}(v), f(v))$
-%  for all~$v\in A$.
-%  Consider $F$, a minimal non-face of $\simplex$.
-%
-%  Choose a point $x\in \relint{\conv{\b{R}(F)}}$.
-%  Since $T$ is a triangulation covering $\conv{\b{R}(V)}$, there is a unique $G\in T$ such that
-%  $x\in \relint{G}$.
-%  As $x\in \conv{\b{R}(F)} \cap\conv{G}$, there are two convex combinations
-%  \[
-%    x = \sum_{p_i\in G} \lambda_i p_i = \sum_{q_j\in F} \mu_j q_j,
-%  \]
-%  with all $\lambda_i, \mu_j \geq 0$, unique up to scaling.
-%  Consider the linear dependence $\lambda - \mu$. %$\sum_{p_i \in G} \lambda_i p_i - \sum_{q_j\in F} \mu_j q_j$.
-%
-%  Since $F$ is a non-face of $T$, $\relint{\conv{\{(\b{R}(v), f(v)): v\in F\}}} \subseteq \relint{\conv{\{(\b{R}(v), f(v)): v\in V\}}}$
-%  and, when restricted to $x$, $\conv{(\b{R}(G), f(G))}$, a face of the convex hull,
-%  lies strictly below $\conv{(\b{R}(F), f(F))}$, so
-%  the relative interior of a non-face of $T$ is part of the convex hull.
-%  \[
-%    \sum_{p_i \in G} \lambda_i f(p_i) < \sum_{q_j\in F} \mu_j f(q_j),
-%  \]
-%  \ie $\lambda - \mu$ evaluates negatively with $f$.
-%
-%  Finally, no $\mu_j$ can be $0$ since $F$ is minimal among non-faces of $\simplex$,
-%  and no $\lambda_i$ can be $0$ because $G$ is the minimal face of $T$ containing $x$,
-%  so the linear dependence $\lambda - \mu$ has $F$ as its negative part.
-%
-%  For the converse, assume this is true for all minimal non-faces.
-%  For each minimal non-face $F$, consider the positive support of its linear dependence,
-%  $G = \lambda^+$.
-%  While $G$ is not necessarily a face of $T$, it is below $F$, so $F$ is not a face of $T$.
-%
-%  As this is true for all minimal non-faces, we have that $T \subseteq \simplex$.
-%  Now, two connected pseudo-manifolds (without boundary) of the same dimension cannot be properly contained in one another, so  $T = \simplex$.
-%
-%\end{proof}
+\begin{theorem}
+\label{thm:realizationViaNonfaces_general}
+Let~$\simplex$ be a $(d-1)$-dimensional pseudomanifold, perhaps with boundary, with vertex set $A$,
+let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$h : A \to \R_{>0}$ be an assignment of a positive number for each element of~$A$.
+Then the following are equivalent:
+\begin{enumerate}[(i)]
+  %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
+  \item The outer hull of the set~$\left\{\b{R}(\arc)/h(\arc) : \arc \in A\right\}$ is simplicial and, as an abstract complex, it equals $\simplex$.
+  \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector
+  configuration~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$h$, that is,
+  \[
+    F = \set{\arc \in A}{\lambda(\arc) < 0},
+    \qquad
+    \sum_{\arc \in A} \lambda(\arc) \, \b{R}(\arc) = \b{0},
+    \qquad\text{and}\qquad
+    \sum_{\arc \in A} {\lambda(\arc)}{h(\arc)} < 0.
+  \]
+  \item $\simplex$ is the regular triangulation of $\b{R}$ with height function $h$. 
+\end{enumerate}
+\end{theorem}
 
-%\David{Dilation version of the theorem}
-%\Paco{In fact, the version we use in the rigidity configuration is (I think) the **height** version. What was important form the previous discussion is showing that  "regular subdivision" = "polytopal fan"}
-%\begin{theorem}
-%\label{thm:regularDilationVersion}
-%Let~$\simplex$ be a connected $(d-1)$-dimensional pseudomanifold without boundary, with vertex set $A$,
-%let~$\b{R} : A \to \R^d$ be a vector embedding of $A$ and~$f : A \to \R^{>0}$ be a \defn{scaling choice} for~$A$.
-%Then the following are equivalent:
-%\begin{enumerate}[(i)]
-%  %\item $\simplex$ is the coherent triangulation of the vector embedding~$\b{R}$ with respect to the height function~$f$,
-%  \item $\simplex$ is the boundary complex of the convex hull of the points~$f(a) \, \b{R}(a)$ for all~$a \in A$,
-%  \item For every minimal non-face~$F$ of~$\simplex$, there is a linear dependence~$\lambda: A \to \R$ of the vector
-%  configuration~$\b{R}$ whose negative part is~$F$ and which evaluates negatively with~$\tfrac{1}{f}$, that is,
-%  \[
-%    F = \set{a \in A}{\lambda(a) < 0},
-%    \qquad
-%    \sum_{a \in A} \lambda(a) \, \b{R}(a) = \b{0},
-%    \qquad\text{and}\qquad
-%    \sum_{a \in A} \tfrac{\lambda(a)}{f(a)} < 0.
-%  \]
-%\end{enumerate}
-%\end{theorem}
-%
-%\begin{proof}
-%%\paco{revisar que est\'a claro cuando se consideran $T$ y $\simplex$ como ``complejos simpliciales abstractos'' y cuando como abanico y complejo simplicial geométrico, respectivamente}
-%  Let $T$ be the regular triangulation of $\b{R}(A)$ given by $f$.
-%  That is, $T$ is a simplicial complex which embedded geometrically on $\b{R}(A)$ forms a simplicial fan covering $\cone(\b{R}(A))$.
-%  
-%  Assume $\simplex=T$; that is, $\Delta$ is the boundary complex of the convex hull of
-%  the points~$f(a) \, \b{R}(a)$ for all~$a\in A$.
-%  Consider $F$, a minimal non-face of $\simplex$.
-%
-%  Choose a vector $x\in \relint{\cone{\b{R}(F)}}$.
-%  Since $T$ is a triangulation covering $\cone{\b{R}(A)} = \cone{f\, \b{R}(A)}$,
-%  there is a unique $G\in T$ such that $x\in \relint{\cone{G}}$.
-%
-%  As $x\in \cone{f\, \b{R}(F)} \cap \cone{G}$, there are two conic combinations
-%  \[
-%    x = \sum_{p_i\in G} \lambda_i f(p_i) R(p_i) = \sum_{q_j\in F} \mu_j f(q_j) R(q_j),
-%  \]
-%  with all $\lambda_i, \mu_j \geq 0$, unique.
-%
-%  Since $F$ is a non-face of $T$, $\relint{\conv{f\, \b{R}(F)}} \subseteq \relint{\conv{f\, \b{R}(A)}}$
-%  and, along the ray of $x$, $\conv{G}$, a face of the convex hull, lies
-%  strictly above $\conv{f\, \b{R}(F)}$.
-%
-%  We can write the intersection of the ray $x$ with either face as
-%  the unique convex combinations
-%  \begin{align*}
-%    c_F\cdot x &= \tfrac{1}{\sum_{q_j\in F} \mu'_j}     \sum_{q_j\in F} \mu'_j     f(q_j) R(q_j)\;, &
-%    c_G\cdot x &= \tfrac{1}{\sum_{p_i\in G} \lambda'_j} \sum_{p_i\in G} \lambda'_i f(p_i) R(p_i)\;,
-%  \end{align*}
-%  where $\mu'_j = \tfrac{\mu_j}{f(q_j)}$ and $\lambda'_i = \tfrac{\lambda_i}{f(p_i)}$.
-%
-%  Since $\conv{G}$ lies above $\conv{f\, \b{R}(F)}$, $c_G > c_F$, and we have that
-%  \[
-%    \sum_{q_j\in F} \tfrac{\mu_j}{f(q_j)} > \sum_{p_i\in G} \tfrac{\lambda_i}{f(p_i)}
-%  \]
-%  so we say that $\lambda - \mu$ evaluates negatively with respect to $\tfrac{1}{f}$.
-%
-%  Finally, no $\mu_j$ can be $0$ since $F$ is minimal among non-faces of $\simplex$,
-%  and no $\lambda_i$ can be $0$ because $G$ is the minimal face of $T$ containing $x$,
-%  so the linear dependence $\lambda - \mu$ has $F$ as its negative part.
-%  
-%  For the converse, assume this is true for all minimal non-faces.
-%  For each minimal non-face $F$, consider the positive support of its linear dependence,
-%  $G = \lambda^+$, and the vector $x$ represented by both of its sides.
-%
-%  As shown, that the linear dependence evaluates negatively with $\tfrac{1}{f}$
-%  is equivalent to saying that $f\, G$ is above $f\, \b{R}(F)$.
-%  While $G$ is not necessarily be a face of $T$, this implies $F$ is not a face of $T$.
-%  
-%  As this is true for all minimal non-faces, we have that $T \subseteq \simplex$.
-%  Now, two connected pseudo-manifolds (without boundary) of the same dimension
-%  cannot be properly contained in one another, so $T = \simplex$.
-%\end{proof}
+\begin{proof}[Sketch of proof]
+For the equivalence between (i) and (ii) most of what we did in the proof of \cref{thm:realizationViaNonfaces} still works. Assume without loss of generality that $h\equiv 1$ and let $T$  be the outer hull of~$\left\{\b{R}(\arc)/h(\arc) : \arc \in A\right\}$.
 
-\Paco{To do (?) Extend \cref{thm:realizationViaNonfaces} to the case when $\b{R}: A \to \R^d$ is a non-totally cyclic configuration, so that we can apply it to the extended wiggly complex.}
+In the implication from (ii) to (i) the proof of the claim that $T$ contains no minimal non-face of $\Delta$ works word by word, so we still have $\Delta\subset T$. The problem is that since now $\Delta$ has boundary, its containment in $T$ might be strict. 
+But assuming $\Delta\subsetneq T$ we easily get a contradiction with (i) as follows: Let $F$ be a minimal non-face of $\Delta$ that is a face in $T$.
+The same arguments in the proof of \cref{thm:realizationViaNonfaces} implies that every linear dependence with negative part $F$ evaluates nonnegatively with $h$.
+The implication from (i) to (ii) needs no change.\paco{I think}
+
+The equivalence between (ii) and (iii) follows from the same ideas in \cite[Corollary 9.5.3]{DeLoeraRambauSantos}, but we omit its proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1013,11 +903,11 @@ If $P$ affinely spans $\R^2$ then $\ker(\Mmatrix(P))$ \emph{equals} \(\Triv(P)\)
 But if $\conv(P)$ is contained in a line $\ell$, then $\ker(\Mmatrix(P))$ is the sum of \(\Triv(P)\) with the $n$-dimensional space $(\R\,\ell^\perp)^n$ of motions orthogonal to $\ell$. In this case $\Mmatrix(P)$ has rank $n-1$ and its kernel has dimension $n+1$.
 
 The dual map $\Mmatrix(P)^T  : \R^{\binom{n}{2}} \to (\R^2)^n$ also has a physical interpretation. We can think of each pair of points in $P$ as joined by a rod, and interpret each vector $w\in \R^{\binom{n}{2}}$ as expressing extension (if negative) or compression (if positive) stresses applied to the individual rods. That is, we call \defn{stresses} the elements of $\R^{\binom{n}{2}}$ interpreted as assignments of scalars to the segments in $P$.
-Then the vector~$\Mmatrix(P)^T w  \in (\R^2)^n$  equals $(f_1,\dots,f_n)$ where $f_i = \sum_j w_{ij} (p_j-p_i)$ is the resulting force at point $p_i$. 
+Then the vector~$\Mmatrix(P)^T w  \in (\R^2)^n$  equals $(f_1,\dots,f_n)$ where $f_i = \sum_j w_{ij} (p_j-p_i)$ is the resulting force at point $p_i$. I
 In rigidity theory, such an assignment $(f_1,\dots,f_n)$ of forces at the points $p_1,\dots, p_n$ is  called a \defn{load} and any stress $w$ with $\Mmatrix(P)^T w = f$ is called a \defn{resolution} of the load $f$.
 The kernel of $\Mmatrix(P)^T$, that is, the linear space of dependences among rows of~$\Mmatrix(P)$, consists of the stresses that resolve the zero load. These are called \defn{self-stresses} of (the complete graph on) $P$.%
 \footnote{Note that~\cite{GraverServatiusServatius} calls \emph{stresses} what we, and~\cite{Jordan-rigidity}, call \emph{self-stresses}.}
-\paco{``stress in equilibrium'' is not used in literature and may confilct with ``equilibrium loads''}
+%\paco{``stress in equilibrium'' is not used in literature and may confilct with ``equilibrium loads''}
 Let us see an important example:
 
 \begin{lemma}
@@ -1076,7 +966,6 @@ To see why, observe that~\cref{coro:selfStressWyeCross} has two cases, the point
 It is crucial for us that in both cases the stress has negative sign on the edges forming a non-face and positive in the rest.
 
 In particular, we are interested in which loads can be obtained with non-negative stresses. We call them \defn{compression loads} and denote the set of them by $\Comp(P)$.
-\vincent{I would use $\operatorname{Comp}(P)$.}\paco{Done}
 $\Comp(P)$ is a full-dimensional pointed cone in $\Ima(\Mmatrix(P)^T)$, since every row of $\Mmatrix(P)$ has negative scalar product with the expansive motion $(p_1, \dots, p_n)$. Indeed:%
 \footnote{Farkas Lemma implies more: $\Comp(P)$ is the outer polar cone of the cone of \defn{expansive motions}, where expansive motions are the $v=(v_i)_{i\in [n]}$ with $\Mmatrix(P) v \le 0$.\label{fn:expansiveMotions}}
 \[
@@ -1131,7 +1020,7 @@ Geometrically, this means that $\Comp(P)$ is the cone over a $4$-simplex with ve
 \paco{I think this paragraph should not be here, but in the (as yet unwritten) intro to the paper}
 When $P$ is in general position (and hence,  every wiggly segment is of the form $(p,q,\varnothing,\varnothing)$), the wiggly complex coincides with the complex of \defn{pointed non-crossing graphs}, whose maximal elements are the \defn{pointed pseudo-triangulations}.
 The main result of  \cite{RoteSantosStreinu-polytope} is that in this case $\reducedWigglyComplex_P$ can be embedded as a complete and polytopal fan in~$\Equil(P) \subset (\R^2)^P$ by associating to each~$(p,q) \in \binom{P}{2}$ the corresponding rigidity vector~$\Rvector(p,q)$. 
-We here generalize that construction to non-general position, for which we need to introduce a version of rigidity adapted to wiggly segments.%
+To generalize that construction to non-general position we introduce a version of rigidity adapted to wiggly segments.%
 \footnote{
 A different generalization of the construction of \cite{RoteSantosStreinu-polytope}, based on removing the pointedness assumption, is in~\cite{OrdenSantos}. It would be interesting to find a common generalization of that one and the one in this paper.}
 
@@ -1164,7 +1053,6 @@ The~\defn{transversal rigidity vector} \(\Rtrans(\arc)\) of $\arc=(p, q, L, R)$ 
 \Rtrans(\arc) \eqdef \sum_{r\in L} \Rtrans(p,q;r) - \sum_{r\in R} \Rtrans(p,q;r).
 \]
 For \(\epsilon > 0\), the~\defn{(total) wiggly rigidity vector} \(\Reps(\arc)\) is defined as
-\vincent{should we say here that \(\Reps(\arc)\) is a load in equilibrium?}\paco{This is~\cref{lemma:kernel}}
 \[\Reps(\arc) = \Rlong(\arc) + \epsilon \Rtrans(\arc).\]
 \end{definition}
 
@@ -1341,7 +1229,6 @@ Let $C$ be a convex cone linearly spanning $V\cong \R^n$. Then, for any finite s
 
 %Recall that the \emph{external} wiggly segments are those of the form~$(p, q, L, \varnothing)$ where $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order.
 We want to derive the same property of~\cref{lem:equil_cone_epsilon} but with external wiggly segments instead of the longitudinal ones. Our statement needs to assume $\epsilon$ to be small, and works not only for external segments but also for \defn{semi-external wiggly segments}, defined as those of the form~$(p, q, L, R)$ where $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order. (Recall that the external ones additionally satisfy $R=\varnothing$).
-\paco{ I here  define \defn{semi-external arcs}}
 
 
 \begin{corollary}
