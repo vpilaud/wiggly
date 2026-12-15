@@ -172,6 +172,8 @@
 \newcommand{\Rbareps}{\overline{\b{\rm R}^\epsilon}} % total rigidity vector
 \newcommand{\hlong}{h_{\lon}^{a,b}} % longitudinal height function
 \newcommand{\htrans}{h_{\trans}} % transversol height function
+\newcommand{\Hlong}{H_{\lon}^{a,b}} % longitudinal height function
+\newcommand{\Htrans}{H_{\trans}} % transversol height function
 \newcommand{\hzeta}{h_\zeta^{a,b}} % total height function
 \newcommand{\Mmatrix}{\b{\rm M}} % rigidity matrix
 \newcommand{\Ematrix}{\b{\rm E}} % boundary rows in rigidity matrix
@@ -314,6 +316,7 @@ with~$\Rtrans(p,q;r) \eqdef (q-p)^\perp \one_r - (q-r)^\perp  \one_p - (r-p)^\pe
 \quad\text{and}\quad
 \htrans(\arc) \eqdef \|p-q\|.
 \]
+with~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
 \end{itemize}
 
 The longitudinal parts~$\Rlong(\arc)$ is the standard rigidity vector associated to the segment~$[p,q]$, and~$\hlong(\arc)$ is the height vector used in~\cite{RoteSantosStreinu-polytope} to construct the polytope when $P$ is in general position. 
@@ -322,7 +325,7 @@ We then denote by~$\Rbareps(\arc)$ the projection of~$\Reps(\arc)$ orthogonal to
 
 \begin{theorem}
 \label{thm:main}
-For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedWigglyComplex_P$  is isomorphic to the boundary complex of the convex hull of the points~$\Rbareps(\arc)/\hzeta(\arc)$ for all internal wiggly arcs~$\arc$ of~$P$ for a suitable choice of parameters~$\epsilon, \zeta \in \R$ and~$a = b \in \R^2$.
+For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedWigglyComplex_P$  is isomorphic to the boundary complex of the convex hull of the points~$\Rbareps(\arc)/\hzeta(\arc)$ for all internal wiggly arcs~$\arc$ of~$P$ for a suitable choice of parameters~$\epsilon, \zeta \in \R$ and~$a, b \in \R^2$.
 \end{theorem}
 
 Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent of the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
@@ -1030,14 +1033,15 @@ If~$(\lambda_p)_{p\in P}$ is an affine dependence on~$P$, then~$(\lambda_p \lamb
 \end{lemma}
 
 \begin{proof}
-Let $f_p$ be the force at $p$ produced by the load $(\lambda_p\lambda_q)_{\{p,q\}\in \binom{P}2}$. Then:
+The force~$f_p$ at $p$ produced by the load $(\lambda_p\lambda_q)_{\{p,q\}\in \binom{P}2}$ is
 \[
 f_p
-\eqdef \sum_{q \in P\setminus \{p\}} \lambda_p\lambda_q (p - q)
+= \sum_{q \in P\setminus \{p\}} \lambda_p\lambda_q (p - q)
 %= \lambda_i\sum_{j \in P\setminus \{i\}} \lambda_j (p_j - p_i)
 = \lambda_p \biggl(\sum_{q \in P\setminus \{p\}} \lambda_q\biggr) p - \lambda_p\biggl(\sum_{q \in P\setminus \{p\}} \lambda_q q\biggr)
 = \lambda_p(- \lambda_p) p - \lambda_p  (-\lambda_p p)
 = 0.
+\qedhere
 \]
 \end{proof}
 
@@ -1053,7 +1057,7 @@ Then~$(\lambda_{pq})_{\{p,q\} \in \binom{P}{2}}$ is a self-stress on $P$.
 \end{corollary}
 
 \begin{proof}
-Follows from the previous lemma taking into account that $\lambda_i \eqdef (-1)^i / \det(p_1,\stackrel{\overset{\frown}{p_i}}{\dots}, p_4)$ defines an affine dependence on~$\{p_1, p_2, p_3, p_4\}$.
+Follows from \cref{lem:affineDependenceGivesEquilibriumStress} taking into account that $\lambda_i \eqdef (-1)^i / \det(p_1,\stackrel{\overset{\frown}{p_i}}{\dots}, p_4)$ defines an affine dependence on~$\{p_1, p_2, p_3, p_4\}$.
 \end{proof}
 
 
@@ -1130,9 +1134,7 @@ Geometrically, this means that $\Comp(P)$ is the cone over a $4$-simplex with ve
 \paco{I think this paragraph should not be here, but in the (as yet unwritten) intro to the paper}
 When $P$ is in general position (and hence,  every wiggly segment is of the form $(p,q,\varnothing,\varnothing)$), the wiggly complex coincides with the complex of \defn{pointed non-crossing graphs}, whose maximal elements are the \defn{pointed pseudo-triangulations}.
 The main result of  \cite{RoteSantosStreinu-polytope} is that in this case $\reducedWigglyComplex_P$ can be embedded as a complete and polytopal fan in~$\Equil(P) \subset (\R^2)^P$ by associating to each~$(p,q) \in \binom{P}{2}$ the corresponding rigidity vector~$\Rvector(p,q)$. 
-We here generalize that construction to non-general position, for which we need to introduce a version of rigidity adapted to wiggly segments.%
-\footnote{
-A different generalization of the construction of \cite{RoteSantosStreinu-polytope}, based on removing the pointedness assumption, is in~\cite{OrdenSantos}. It would be interesting to find a common generalization of that one and the one in this paper.}
+We here generalize\footnote{A different generalization of the construction of \cite{RoteSantosStreinu-polytope}, based on removing the pointedness assumption, is in~\cite{OrdenSantos}. It would be interesting to find a common generalization of that one and the one in this paper.} that construction to non-general position, for which we need to introduce a version of rigidity adapted to wiggly segments.
 
 We introduce the following useful notation: 
 For each $p\in P$, let $\one_p$ denote the matrix in $(\R^{2\times 2})^P \cong \R^{2\times 2n}$ having an identity $2\times 2$ matrix in the block of $p$ and zeroes elsewhere. Observe that for~$x\in \R^2$, the vector~$x \one_p \in (\R^2)^P$ has~$x$ in the $p$th block and zeroes elsewhere.
@@ -1178,7 +1180,7 @@ Let $P$ be a set of~$n$ points, where~$n_\circ$ are extremal and~$n_\bullet$ are
 Assign each wiggly segment~$\arc$ its corresponding wiggly rigidity vector $\Rvector^\epsilon(\arc)$.
 Then, for  $\epsilon$ sufficiently small,
 \begin{enumerate}
-\item the extended wiggly complex~$\extendedWigglyComplex_P$ is embedded as a simplicial fan covering~$\Comp(P)$ in the space~$\Equil(P) \cong \R^{2n-3}$,
+\item the extended wiggly complex~$\extendedWigglyComplex_P$ is embedded as a triangulation of~$\Comp^\epsilon(P)$ in the space~$\Equil(P) \cong \R^{2n-3}$,
 \item the reduced wiggly complex~$\reducedWigglyComplex_P$, realized as the link of the $n_\circ$ external wiggly segments in~$\extendedWigglyComplex_P$, is embedded as a complete simplicial polytopal fan in the quotient space  $\Equil(P) / \Ext(P) \cong \R^{2n_\bullet+n_\circ-3}$, where $\Ext(P)$ is the linear span of the $n_\circ$ external wiggly rigidity vectors.
 \end{enumerate}
 \end{theorem}
@@ -1688,7 +1690,7 @@ The only dependence of the final $D$ on $\epsilon$ is the one for the trident, b
 \end{proof}
 
 We now consider an arbitrary configuration $P$ and a minimal non-face $F$ of its wiggly complex. We call $Q$ the subconfiguration of end-points in $F$ and $D\in \R^{\wigglySegments(Q)}$ the linear dependence $D$ among the wiggly segments of $Q$ constructed in~\cref{prop:fundamentalDependence}.
-By choosing whether to consider each $s\in P\setminus Q$ to lie on the left or the right part of each wiggly segment used in $D$, we can think of $D$ as a vector of coefficients for a linear combination of wiggly segments in $P$, which we still denote $D$. This $D\in \R^{\wigglySegments(P)}$ is no longer a dependence in $P$, since new transversal forces appear at the new points, but we now show that the fact that these forces are multiplied by $\epsilon$ allows us to cancel them for small $\epsilon$. Observe that we have a choice on how to turn the $D\in \R^{\wigglySegments(Q)}$ into a $D\in \R^{\wigglySegments(P)}$.
+By choosing whether to consider each $s\in P \ssm Q$ to lie on the left or the right part of each wiggly segment used in $D$, we can think of $D$ as a vector of coefficients for a linear combination of wiggly segments in $P$, which we still denote $D$. This $D\in \R^{\wigglySegments(P)}$ is no longer a dependence in $P$, since new transversal forces appear at the new points,\vincent{also at the points of~$Q$...} but we now show that the fact that these forces are scaled by $\epsilon$ allows us to cancel them for small $\epsilon$. Observe that we have a choice on how to turn the~$D\in \R^{\wigglySegments(Q)}$ into a~$D\in \R^{\wigglySegments(P)}$.
 
 
 \begin{corollary}
@@ -1697,7 +1699,7 @@ By choosing whether to consider each $s\in P\setminus Q$ to lie on the left or t
 Let $F$ be a minimal non-face in the wiggly complex of $P$.
 With the above notation, there is some choice of wiggly segments in $P$ for the support of $D$ and a certain vector $D' \in \R^{\wigglySegments(P)}$ such that for $\epsilon$ sufficiently small:
 \begin{enumerate}
-\item $D+\epsilon D'$ is a wiggly self-stress for $P$.
+\item $D+\epsilon D'$ is a wiggly self-stress for $P$,
 \item the negative part of $D+\epsilon D'$ is exactly $F$.
 \end{enumerate}
 Moreover, both $D$ and $D'$ use only wiggly segments from the subconfiguration $P\cap \conv(Q)$.
@@ -1802,7 +1804,17 @@ Let~$\hzeta$ be the function on wiggly segments defined by~$\hzeta = \hlong + \z
 \qquad\text{and}\qquad
 \htrans(p,q,L,R) \eqdef \|p-q\|.
 \]
+with~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
 \end{definition}
+
+Let $F$ be a minimal non-face in the wiggly complex of $P$, and~$D + \epsilon D'$ be the linear dependence described in \cref{coro:fgeneralDependence}.
+Define
+\[
+\Hlong \eqdef \sum_{\arc \in \wigglySegments(P)} D_{\arc} \hlong(\arc)
+\qquad\text{and}\qquad
+\Htrans \eqdef \sum_{\arc \in \wigglySegments(P)} D_{\arc} \htrans(\arc).
+\]
+Note that~$(a,b) \mapsto \Hlong$ is a biaffine form.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
