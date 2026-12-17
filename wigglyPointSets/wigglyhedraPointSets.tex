@@ -1369,6 +1369,7 @@ Table \ref{table:double-I} shows the coefficients of the final dependence.
 \begin{table}[htb]
 \centerline{
 $
+\renewcommand{\arraystretch}{2}
 \begin{array}{cccc}
 \Reps(p, q,  \varnothing, \varnothing) & \Reps(q, r, \varnothing, \varnothing) & \Reps(p, r, \{q\}, \varnothing) & \Reps(p, r, \varnothing, \{q\}) \\
 \hline
@@ -1463,6 +1464,7 @@ If $\lambda \le \mu$, that is, if~$\lambda(1-\lambda) > \mu(1-\mu)$, we obtain a
 \begin{table}[htb]
 \centerline{
 $
+\renewcommand{\arraystretch}{2}
 \begin{array}{cccccc}
 \Reps(p, r,  \{q\}, \varnothing)&\Reps(q, s, \{r\}, \varnothing) &
 \Reps(p, s, \{q,r\}, \varnothing)&\Reps(p, s, \varnothing, \{q,r\}) &  \Reps(p, r, \varnothing, \{q\}) &  \Reps(q, r, \varnothing, \varnothing)\\
@@ -1558,6 +1560,7 @@ Table \ref{table:trident} chases the coefficients of the $\Rvector_i$'s used alo
 \begin{table}[htb]
 \begin{center}
 $
+\renewcommand{\arraystretch}{1.5}
 \begin{array}{r|ccccccc}
 &\Rlong(p,s)&\Rlong(q,s)&\Rlong(r,s)&\Rlong(p,q)&\Rlong(q,r)&\Reps(p,r; \{q\}, \varnothing)& \Reps(p,r; \varnothing, \{q\})\\
 \hline
@@ -1705,7 +1708,7 @@ Let~$\hzeta$ be the function on wiggly segments defined by~$\hzeta = \hlong + \z
 \htrans(p,q,L,R) \eqdef \|p-q\|.
 \]
 with~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
-As~$\hlong, \htrans, \hzeta$ do not depend on~$L,R$, we often abuse notation and omit them in the computations below.
+As~$\hlong, \htrans$ and thus~$\hzeta$ do not depend on~$L,R$, we often abuse notation and omit them in the computations below.
 \end{definition}
 
 Let $F$ be a minimal non-face in the wiggly complex of $P$, and~$D + \epsilon D'$ be the linear dependence described in \cref{coro:fgeneralDependence}.
