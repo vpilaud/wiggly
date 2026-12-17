@@ -170,11 +170,11 @@
 \newcommand{\Rtrans}{\Rvector_{\trans}} % transversol rigidity vector
 \newcommand{\Reps}{\Rvector^\epsilon} % total rigidity vector
 \newcommand{\Rbareps}{\overline{\b{\rm R}^\epsilon}} % total rigidity vector
-\newcommand{\hlong}{h_{\lon}^{a,b}} % longitudinal height function
+\newcommandx{\hlong}[1][1={a,b}]{h_{\lon}^{#1}} % longitudinal height function
 \newcommand{\htrans}{h_{\trans}} % transversol height function
-\newcommand{\Hlong}{H_{\lon}^{a,b}} % longitudinal height function
+\newcommandx{\Hlong}[1][1={a,b}]{H_{\lon}^{#1}} % longitudinal height function
 \newcommand{\Htrans}{H_{\trans}} % transversol height function
-\newcommand{\hzeta}{h_\zeta^{a,b}} % total height function
+\newcommandx{\hzeta}[1][1={a,b}]{h_\zeta^{#1}} % total height function
 \newcommand{\Mmatrix}{\b{\rm M}} % rigidity matrix
 \newcommand{\Ematrix}{\b{\rm E}} % boundary rows in rigidity matrix
 \newcommand{\Mlong}{\Mmatrix_{\lon}} % longitudinal rigidity vector
@@ -314,7 +314,7 @@ For each wiggly segment~$\arc=(p,q, L,R)$ of~$P$ we define
 with~$\Rtrans(p,q;r) \eqdef (q-p)^\perp \one_r - (q-r)^\perp  \one_p - (r-p)^\perp  \one_q$,
 \item its \defn{height} as the scalar~$\hzeta(\arc) \eqdef \hlong(\arc) + \zeta\htrans(\arc)$, where
 \[
-\hlong(\arc) \eqdef \det(a,p,q) \cdot \det(b,p,q)
+\hlong(\arc) \eqdef -\det(a,p,q) \cdot \det(b,p,q)
 \quad\text{and}\quad
 \htrans(\arc) \eqdef \|p-q\|.
 \]
@@ -331,7 +331,6 @@ For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedW
 \end{theorem}
 
 Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent of the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
-\paco{moved def of pseudomanifold here}
 Recall that a~\defn{pseudomanifold} is a pure-dimensional simplicial complex $\Delta$ with the following two properties: (i) for every facet $F$ in $\Delta$ and every $\arc\in F$ there is at most one $\arc' \ne \arc$ such that $F\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $F, F'$ are called  \defn{adjacent} if there are $\arc\in F$ and $\arc'\in F'$ such that $F\setminus \{\arc\}  = F'\setminus \{\arc'\}$. The ridges  $F\setminus \{\arc\}$ for which the $\arc'$ does not exist form the \defn{boundary} of $\Delta$, if $\Delta$ is said \defn{without boundary} if $\arc'$ always exists.
 
 
@@ -388,7 +387,6 @@ We denote by $\wigglySegments(P)$ the set of all wiggly segments in $P$. If $P$ 
 
 An \defn{external} wiggly segment is one of the form~$(p, q, L, \varnothing)$ where $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order. All other wiggly segments are \defn{internal}.
 Less important, but needed in~\cref{sec:wigglyRigidity}, are the \defn{semi-external} wiggly segments, defined as those of the form $(p, q, L, R)$ where $(p, q, L\cup R, \varnothing)$ is external.
-\paco{defined semi-external segments}. 
 \end{definition}
 
 \begin{definition}
@@ -1355,16 +1353,34 @@ Hence, wiggly rigidity on them coincides with classical rigidity and the stress 
 
 \medskip
 In the \emph{double-I}, let~$\lambda \in {]0,1[}$ be the barycentric position of $q$ in $[p,r]$, that is,~$q = \lambda p + (1-\lambda) r$. Now \cref{coro:selfStressWyeCross} gives
+\vincent{We cannot reference to that corollary here...}
 %\[\frac{\Reps(p, q, \varnothing, \varnothing)}{\|p-q\|} + \frac{\Reps(q, r, \varnothing, \varnothing)}{\|q-r\|} = \frac{\Reps(p, r, \{q\}, \varnothing)}{2\|p-r\|} + \frac{\Reps(p, r, \varnothing, \{q\})}{2\|p-r\|}\]
-\begin{align*}
-  \lambda\Rlong(p, q) + (1-\lambda)\Rlong(q, r) 
-=& \lambda(1-\lambda)\Rlong(p, r)
-\end{align*}
+\[
+\lambda\Rlong(p, q) + (1-\lambda)\Rlong(q, r) = \lambda(1-\lambda)\Rlong(p, r)
+\]
 which implies
-\begin{align*}
- \lambda\Reps(p, q, \varnothing, \varnothing) + (1-\lambda)\Reps(q, r, \varnothing, \varnothing) 
-=& \frac12 {\lambda(1-\lambda)} \bigl[ \Reps(p, r, \{q\}, \varnothing) + \Reps(p, r, \varnothing, \{q\}) \bigr].
-\end{align*}
+\begin{equation}
+\lambda\Reps(p, q, \varnothing, \varnothing) + (1-\lambda)\Reps(q, r, \varnothing, \varnothing) 
+= \frac12 {\lambda(1-\lambda)} \bigl[ \Reps(p, r, \{q\}, \varnothing) + \Reps(p, r, \varnothing, \{q\}) \bigr].
+\label{eq:doubleI}
+\end{equation}
+Table \ref{table:double-I} shows the coefficients of the final dependence.
+
+\begin{table}[htb]
+\centerline{
+$
+\begin{array}{cccc}
+\Reps(p, q,  \varnothing, \varnothing) & \Reps(q, r, \varnothing, \varnothing) & \Reps(p, r, \{q\}, \varnothing) & \Reps(p, r, \varnothing, \{q\}) \\
+\hline
+-\lambda & -(1-\lambda) & \frac12 {\lambda(1-\lambda)} & \frac12 {\lambda(1-\lambda)} \\
+\hline
+- & - & + & +  \\
+\end{array}
+$
+}
+\caption{The linear dependence~\eqref{eq:doubleI} of \cref{prop:fundamentalDependence} for a double-I.}
+\label{table:double-I}
+\end{table}
 
 %{\color{blue}
 %\vincent{This is the old version. Below is a new version which makes more sense...}
@@ -1450,11 +1466,7 @@ $
 \begin{array}{cccccc}
 \Reps(p, r,  \{q\}, \varnothing)&\Reps(q, s, \{r\}, \varnothing) &
 \Reps(p, s, \{q,r\}, \varnothing)&\Reps(p, s, \varnothing, \{q,r\}) &  \Reps(p, r, \varnothing, \{q\}) &  \Reps(q, r, \varnothing, \varnothing)\\
-\hline \\
-%\Rvector_1 & \lambda & -1 & 1-\lambda & 0 & 0 & 0 & 0 \\
-%\Rvector_2 &\lambda & -1 & 1-\lambda & 0 & 0 & -\tfrac{\nu}{\epsilon} & 0 \\
-%\Rvector_3 &\lambda & -1 & 1-\lambda &  \tfrac{\mu-\lambda}{1-\lambda} & 0 & -\tfrac{\nu}{\epsilon} & 0 \\
-%2 \Rvector_3 &2\lambda & -2 & 2(1-\lambda) &  2\tfrac{\tfrac{\nu}{\epsilon}-\lambda}{1-\lambda} & 0 & -2\tfrac{\nu}{\epsilon} & 0 \\
+\hline
   -\frac{\mu(1-\mu)-\lambda(1-\lambda)+2\lambda\mu}{2\mu} 
  & -(1-\lambda+\mu) 
  & \lambda(1-\lambda+\mu) 
@@ -1688,11 +1700,12 @@ It is obtained as the sum of two functions~$\hzeta = \hlong + \zeta\htrans$, whe
 \begin{definition}
 Let~$\hzeta$ be the function on wiggly segments defined by~$\hzeta = \hlong + \zeta\htrans$, where
 \[
-\hlong(p,q,L,R) \eqdef \det(a,p,q) \cdot \det(b,p,q)
+\hlong(p,q,L,R) \eqdef -\det(a,p,q) \cdot \det(b,p,q)
 \qquad\text{and}\qquad
 \htrans(p,q,L,R) \eqdef \|p-q\|.
 \]
 with~$\det(a,b,c) \eqdef \det\left(\begin{bmatrix} a & b & c \\ 1 & 1 & 1 \end{bmatrix}\right)$.
+As~$\hlong, \htrans, \hzeta$ do not depend on~$L,R$, we often abuse notation and omit them in the computations below.
 \end{definition}
 
 Let $F$ be a minimal non-face in the wiggly complex of $P$, and~$D + \epsilon D'$ be the linear dependence described in \cref{coro:fgeneralDependence}.
@@ -1702,7 +1715,74 @@ Define
 \qquad\text{and}\qquad
 \Htrans \eqdef \sum_{\arc \in \wigglySegments(P)} D_{\arc} \htrans(\arc).
 \]
-Note that~$(a,b) \mapsto \Hlong$ is a biaffine form.
+We now compute~$\Hlong$ for the 5 types of minimal non faces of Figure~\ref{fig:minimalNonFaces2}, whose corresponding linear dependences was obtained in the proof of \cref{prop:fundamentalDependence}.
+
+\begin{lemma}
+\label{lem:Hlong}
+The longitudinal part~$\Hlong \eqdef \sum_{\arc \in \wigglySegments(P)} D_{\arc} \hlong(\arc)$ satisfies
+\begin{itemize}
+\item $\Hlong = 0$ if $F$ is the double-I,
+\item $\Hlong = -1$ if $F$ is the wye or the cross,
+\item $\Hlong$ is positive multiple of $\hlong(p,s)$ if $F$ is the double-U,
+\item $\Hlong = - 2 \cdot \det(p,q,a-s) \cdot det(q,r,b-s)$ if~$F$ is the trident.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For the double-I, let~$\lambda \in {]0,1[}$ be such that~$q = \lambda p + (1-\lambda) r$. Then~$p-q = (1-\lambda)(p-r)$ and~$q-r = \lambda(p-r)$, so that~$\hlong(p,q) = (1-\lambda)^2 \hlong(p,r)$ and~$\hlong(q,r) = \lambda^2 \hlong(p,r)$. Hence we obtain from \cref{table:double-I} that
+\begin{align*}
+\Hlong
+& = -\lambda \hlong(p,q) - (1-\lambda) \hlong(q,r) + \lambda(1-\lambda) \hlong(p,r) \\
+& = \big(-\lambda (1-\lambda)^2 - (1-\lambda)\lambda^2 + \lambda(1-\lambda) \big) \hlong(p,r) = 0.
+\end{align*}
+
+For the wye or the cross, observe that~$\Hlong(\arc) = 0$ as soon as~$a$ or~$b$ is aligned with (in particular if it coincides with one of) the endpoints of~$\arc$. Therefore~$\Hlong[p,q] = D_{rs} \hlong[p,q](r,s) = -1$ where the last equality holds by \cref{coro:selfStressWyeCross}. As the map~$(a,b) \mapsto \Hlong$ is a biaffine form, and~$\{p,q,r,s\}$ is affinely spanning, we conclude that~$\Hlong = -1$ for any~$a,b \in \R^2$.
+
+For the \emph{double-U}, let~$\lambda,\mu \in {]0,1[}$ be such that~$q = \lambda p + (1-\lambda) s$ and~$r = \mu s + (1-\mu) p$. As for the double-I, we obtain from \cref{table:double-U} that
+\begin{align*}
+\Hlong
+& = - \lambda \hlong(p,r) - (1-\lambda+\mu)\hlong(q,s) + \big(\lambda(1-\lambda+\mu) + (1-\lambda)(1+\lambda-\mu) \big)\hlong(p,s) + \frac{\lambda(1-\lambda+\mu)}{\lambda+\mu-1} \hlong(q,r) \\
+& = \Big( - \lambda \mu^2 - (1-\lambda+\mu) \lambda^2 + \big(\lambda(1-\lambda+\mu) + (1-\lambda)(1+\lambda-\mu) \big) + \lambda(1-\lambda+\mu)(\lambda+\mu-1) \Big) \hlong(p,s) \\
+& = (-\lambda^2 \mu - \lambda^2 + 2 \lambda \mu - \mu + 1) \hlong(p,s) \\
+& = (1-\lambda) \big( 1+\lambda - \mu(1-\lambda) \big) \hlong(p,s),
+\end{align*}
+and~$(1-\lambda) \big( 1+\lambda - \mu(1-\lambda) \big) > 0$ for all~$\lambda,\mu \in {]0,1[}$.
+
+For the trident, let~$\lambda \in {]0,1[}$ be such that~$q = \lambda p + (1-\lambda) r$.
+Using the coefficients of \cref{table:trident}, we first observe that
+\[
+\Hlong[s,p] = \Hlong[s,q] = \Hlong[s,r] = 0
+\qquad\text{and}\qquad
+\Hlong[p,q] = \Hlong[q,r] = \Hlong[p,r] = - 2 \lambda (1-\lambda) \det(p,r,s)^2.
+\]
+As~$\{p,q,s\}$, $\{p,r,s\}$ and~$\{q,r,s\}$ are affine bases, we conclude that~$\Hlong = - 2 \cdot \det(p,q,a-s) \cdot det(q,r,b-s)$ for any~$a,b \in \R^2$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:Htrans}
+For the double-I, the transversal part satisfies~$H_t < 0$.
+\end{lemma}
+
+\begin{proof}
+Let~$\lambda \in {]0,1[}$ be such that~$q = \lambda p + (1-\lambda) r$. Then~$p-q = (1-\lambda)(p-r)$ and~$q-r = \lambda(p-r)$. Hence we obtain from \cref{table:double-I} that
+\[
+\Hlong = -\lambda \|p-q\| - (1-\lambda) \|q-r\| + \lambda(1-\lambda) \|p-r\| = -\lambda (1-\lambda) \|p-r\| < 0.
+\qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+If~$a \in \R^2$ is chosen sufficiently far, and~$\zeta > 0$ is chosen sufficiently small, then for any minimal non-face~$F$ of the wiggly complex of~$P$, and for the linear dependence~$D + \epsilon D'$  described in \cref{coro:fgeneralDependence}, we have
+\[
+\sum_{\arc \in \wigglySegments(P)} D_{\arc} \hzeta[a,a](\arc) = \Hlong[a,a] + \zeta \Htrans < 0.
+\]
+\end{corollary}
+
+\begin{proof}
+\cref{lem:Hlong} ensures that~$\Hlong[a,a] < 0$ if~$a$ is chosen sufficiently far, except for the double-I for which~$\Hlong[a,a] = 0$.
+Hence, if~$\zeta > 0$ is sufficiently small, we still obtain~$\Hlong[a,a] + \zeta \Htrans < 0$, except for the double-I for whic~$\Hlong[a,a] + \zeta \Htrans = \zeta \Htrans < 0$ by \cref{lem:Htrans}.
+\end{proof}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
