@@ -224,7 +224,7 @@ VP was partially supported by the Spanish project PID2022-137283NB-C21 of MCIN/A
 \email{ncrepeau@uw.edu}
 \urladdr{\url{https://sites.google.com/view/natasha-crepeau-math/home}}
 
-\author[H. Ping Luk]{Hoi Ping Luk}
+\author[H. Ping Luk]{\\ Hoi Ping Luk}
 \address[Hoi Ping Luk]{Z\'apado\v{c}esk\'a univerzita v Plzni, Pilsen, Czech Republic}
 \email{hoi@connect.ust.hk}
 %\urladdr{\url{}}
@@ -258,14 +258,10 @@ The wiggly complex of an arbitrary (neither necessarily aligned, nor necessarily
 
 Fix an arbitrary point set~$P$ in the plane~$\R^2$ (neither necessarily aligned, nor necessarily in general position).
 A \defn{wiggly segment} in~$P$ is like a segment~$[p,q]$ between two points~$p, q \in P$, except that the path locally deviates to one side or the other of every point of~$P$ along the open segment~$]p,q[$.
-Formally, a wiggly segment is a tuple~$\arc=(p,q, L,R)$ with $p,q\in P$ and $L,R$ a partition of of $]p,q[ \cap P$, understood as the sets of points that lie respectively to the left and to the right of the wiggly segment when travelling from $p$ to $q$. We identify $8p,q, L,R) = (q, p, R, L)$. 
-A subset~$D$ of wiggly segments of~$P$ is called \defn{pointed} if for each point~$p$ of~$P$, the set 
-\[
-\{q \in P : D  \text{ contains a wiggly segment with endpoints } \{p,q\} 
-\]
-is contained in an open half-space at~$p$, and pairwise \defn{non-crossing}  if no two wiggly segments of~$D$ cross in their relative interior. Since both properties are closed under taking subsets, the pointed and non-crossing subsets of wiggly segments in~$P$ form a simplicial complex, which we call the  \defn{extended wiggly complex}~$\extendedWigglyComplex_P$.
+Formally, a wiggly segment is a tuple~$\arc = (p,q, L,R)$ where $p,q\in P$ and $L$ and~$R$ form a partition of~${]p,q[} \cap P$ (understood as the sets of points that lie respectively to the left and to the right of the wiggly segment when travelling from $p$ to $q$), identifying~$(p,q, L,R)$ with~$(q, p, R, L)$. 
+A subset~$D$ of wiggly segments of~$P$ is \defn{pointed} if for each point~$p$ of~$P$,  the set of points~$q \in P$ so that~$D$ contains a wiggly segment with endpoints~$\{p,q\}$ is contained in an open half-space at~$p$, and \defn{non-crossing}  if no two wiggly segments of~$D$ cross in their relative interior. Since both properties are closed under taking subsets, the pointed and non-crossing subsets of wiggly segments in~$P$ form a simplicial complex, which we call the  \defn{extended wiggly complex}~$\extendedWigglyComplex_P$.
 
-A wiggly segment~$\arc=(p,q, L,R)$ is~\defn{external} if $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order and $R=\varnothing$ (hence $L=]p,q[ \cap P$).
+A wiggly segment~$\arc=(p,q, L,R)$ is~\defn{external} if $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order and $R=\varnothing$ while~$L={]p,q[} \cap P$.
 Note that the external wiggly segments of~$P$ can be added to any pointed and non-crossing set of wiggly segments without breaking any of the two properties.
 Hence, the extended wiggly complex~$\extendedWigglyComplex_P$ is combinatorially the join of a simplex formed by these external wiggly segments with a \defn{reduced wiggly complex}~$\reducedWigglyComplex_P$.
 See \cref{sec:wigglyComplex} for details, and \cref{fig:wigglyComplexSquarre,fig:minimalNonFaces1,fig:wigglyComplexTriangle} for illustrations.
@@ -331,8 +327,12 @@ For any point set~$P$ in the plane~$\R^2$, the reduced wiggly complex~$\reducedW
 \end{theorem}
 
 Our main tool to show \cref{thm:main} is the following statement, proved in \cref{sec:regularSubdivisions} and reminiscent of the classical theory of regular subdivisions and secondary polytopes~\cite{GelfandKapranovZelevinsky,BilleraSturmfels,DeLoeraRambauSantos}.
-Recall that a~\defn{pseudomanifold} is a pure-dimensional simplicial complex $\Delta$ with the following two properties: (i) for every facet $F$ in $\Delta$ and every $\arc\in F$ there is at most one $\arc' \ne \arc$ such that $F\setminus \{\arc\} \cup \{\arc'\}$ is also a facet; and (ii) the adjacency graph among facets is connected, where facets $F, F'$ are called  \defn{adjacent} if there are $\arc\in F$ and $\arc'\in F'$ such that $F\setminus \{\arc\}  = F'\setminus \{\arc'\}$. The ridges  $F\setminus \{\arc\}$ for which the $\arc'$ does not exist form the \defn{boundary} of $\Delta$, if $\Delta$ is said \defn{without boundary} if $\arc'$ always exists.
-
+Recall that a~\defn{pseudomanifold} is a pure-dimensional simplicial complex $\Delta$ with the following two properties:
+\begin{itemize}
+\item for every facet $F$ in $\Delta$ and every $\arc\in F$ there is at most one $\arc' \ne \arc$ such that $F\ssm  \{\arc\} \cup \{\arc'\}$ is also a facet; 
+\item the adjacency graph among facets is connected, where facets $F, F'$ are called  \defn{adjacent} if there are $\arc\in F$ and $\arc'\in F'$ such that $F\ssm  \{\arc\}  = F'\ssm  \{\arc'\}$. 
+\end{itemize}
+The ridges  $F\ssm  \{\arc\}$ for which the $\arc'$ does not exist form the \defn{boundary} of $\Delta$, and~$\Delta$ is said \defn{without boundary} if $\arc'$ always exists.
 
 \begin{theorem}
 \label{thm:realizationViaNonfaces_intro}
@@ -382,8 +382,7 @@ An \defn{arc} is an oriented arc modulo reorientation.
 
 Let $p,q\in P$ and~$S = P \cap {]p,q[}$ be the subset of points of~$P$ along the open segment~$]p,q[$. A \defn{wiggly segment} is an arc between~$p$ and~$q$ obtained  perturbing the straightline arc $\alpha(t)\mapsto (1-t) p+t q$ so as to avoid each of the points of $S$ in the topologically simplest manner (\eg for each $r \in {]p,q[}$ substitute a small half-circle with center at $r$ for the portion of $\alpha$ going over $r$). Wiggly segments with endpoints $\{p, q\}$ are in bijection with partitions of $S$ into a subset $L$ of points to the left and a subset $R$ to the right of the (oriented) arc.
 For this reason we encode each wiggly segment as a quadruple~$\arc = (p, q, L, R)$ and, slightly abusing notation, will call $\arc$ itself a wiggly segment. Observe that $(p, q, L, R)$ and $(q, p, R, L)$ are considered the same wiggly segment.
-We denote by $\wigglySegments(P)$ the set of all wiggly segments in $P$. If $P$ is in general position then we can identify $\wigglySegments(P)$ with $\binom{P}{2}$.
-
+We denote by~$\wigglySegments(P)$ the set of all wiggly segments in $P$. If $P$ is in general position then we can identify~$\wigglySegments(P)$ with $\binom{P}{2}$.
 
 An \defn{external} wiggly segment is one of the form~$(p, q, L, \varnothing)$ where $p$ and $q$ are consecutive vertices of $\conv(P)$ in counter-clockwise order. All other wiggly segments are \defn{internal}.
 Less important, but needed in~\cref{sec:wigglyRigidity}, are the \defn{semi-external} wiggly segments, defined as those of the form $(p, q, L, R)$ where $(p, q, L\cup R, \varnothing)$ is external.
@@ -925,9 +924,9 @@ If~$(\lambda_p)_{p\in P}$ is an affine dependence on~$P$, then~$(\lambda_p \lamb
 The force~$f_p$ at $p$ produced by the load $(\lambda_p\lambda_q)_{\{p,q\}\in \binom{P}2}$ is
 \[
 f_p
-= \sum_{q \in P\setminus \{p\}} \lambda_p\lambda_q (p - q)
-%= \lambda_i\sum_{j \in P\setminus \{i\}} \lambda_j (p_j - p_i)
-= \lambda_p \biggl(\sum_{q \in P\setminus \{p\}} \lambda_q\biggr) p - \lambda_p\biggl(\sum_{q \in P\setminus \{p\}} \lambda_q q\biggr)
+= \sum_{q \in P\ssm  \{p\}} \lambda_p\lambda_q (p - q)
+%= \lambda_i\sum_{j \in P\ssm  \{i\}} \lambda_j (p_j - p_i)
+= \lambda_p \biggl(\sum_{q \in P\ssm  \{p\}} \lambda_q\biggr) p - \lambda_p\biggl(\sum_{q \in P\ssm  \{p\}} \lambda_q q\biggr)
 = \lambda_p(- \lambda_p) p - \lambda_p  (-\lambda_p p)
 = 0.
 \qedhere
@@ -1626,7 +1625,7 @@ When considering $D$ in $P$ rather than $Q$, new forces appear at the new points
 \Meps(P)^T D^- = f_{\lon} + \epsilon f_{\trans} + \epsilon f^-,
 \]
 for certain loads $f^+,f^- \in \R^{2n}$ that do not  depend on $\epsilon$. 
-This is true for any choice of how to consider $D$ in $P$ (that is, of which points of $P\setminus Q$ we consider to the left or to the right of each wiggly segment from $Q$). For what follows the only important thing is to make the choice in $D^-$ to be precisely  the minimal non-face $F$ that we are looking at. 
+This is true for any choice of how to consider $D$ in $P$ (that is, of which points of $P\ssm  Q$ we consider to the left or to the right of each wiggly segment from $Q$). For what follows the only important thing is to make the choice in $D^-$ to be precisely  the minimal non-face $F$ that we are looking at. 
 
 Let $\Ematrix_{D^+}(P)$ denote the set of semi-external wiggly segments used in $D^+$, which includes at least one representative for each boundary edge of $\conv(P)= \conv(Q)$. 
 ~\cref{coro:equil_cone_epsilon} implies that the load $f^- - f^+$ can be resolved as a linear combination of rows of $\Meps(P)^T$ with all coefficients nonnegative except perhaps at the wiggly segments in $\Ematrix_{D^+}(P)$. Let $D'$ be such an expression. We then have:
@@ -1644,14 +1643,14 @@ But this dependence is quite explicit, consisting only of the term $\pm\tfrac\nu
 \]
 where $f_{0}$ and $f_{1}$ are essentially the former $f_{\lon}$ and $f_{\trans}$ except for two things: the longitudinal load produced by $\tfrac\nu\epsilon$ is now explicitly written out, and the transversal load produced by $\tfrac\nu\epsilon$ on the point $q\in Q$ now goes to $f_0$ rather than $f_1$.
 
-One additional precaution needs to be taken. In order for $\tfrac\nu\epsilon$ not to produce any net load in the points of $P\setminus Q$, when deciding how to turn the original $D\in \R^{\wigglySegments(Q)}$ into a vector in $\R^{\wigglySegments(P)}$ we make exactly the same choice in $\Reps(p,r; \varnothing, \{q\})$ and $\Reps(p,r; \{q\}, \varnothing)$ for each point in $P\setminus Q$. Observe that the choice in $\Reps(p,r; \{q\},\varnothing)$ must be the original wiggly segment from $F$, but in the choice for $\Reps(p,r; \varnothing, \{q\})$ we had complete freedom.
+One additional precaution needs to be taken. In order for $\tfrac\nu\epsilon$ not to produce any net load in the points of $P\ssm  Q$, when deciding how to turn the original $D\in \R^{\wigglySegments(Q)}$ into a vector in $\R^{\wigglySegments(P)}$ we make exactly the same choice in $\Reps(p,r; \varnothing, \{q\})$ and $\Reps(p,r; \{q\}, \varnothing)$ for each point in $P\ssm  Q$. Observe that the choice in $\Reps(p,r; \{q\},\varnothing)$ must be the original wiggly segment from $F$, but in the choice for $\Reps(p,r; \varnothing, \{q\})$ we had complete freedom.
 
 With this precaution we have
 \[
 \Meps(P)^T D^+ = \tfrac\nu\epsilon + f_{0} + \epsilon f'_{1}  + \epsilon f^+, \qquad
 \Meps(P)^T D^- = \tfrac\nu\epsilon + f_{0} + \epsilon f'_{1} + \epsilon f^-,
 \]
-for certain loads $f^+, f^- \in \R^{2n}$ that do not  depend on $\epsilon$, where $f'_1$ now absorbs the transversal effect of the term $\tfrac\nu\epsilon$ in the points of $P \setminus Q$. (This effect may be big, but is the same in $\Reps(p,r; \varnothing, \{q\})$ and $\Reps(p,r; \{q\}, \varnothing)$ for each point, so it contributes the same to the positive and negative sides of the dependence).
+for certain loads $f^+, f^- \in \R^{2n}$ that do not  depend on $\epsilon$, where $f'_1$ now absorbs the transversal effect of the term $\tfrac\nu\epsilon$ in the points of $P \ssm  Q$. (This effect may be big, but is the same in $\Reps(p,r; \varnothing, \{q\})$ and $\Reps(p,r; \{q\}, \varnothing)$ for each point, so it contributes the same to the positive and negative sides of the dependence).
 The rest of the proof goes through: calling $\Ematrix_{D^+}(P)$  the set of semi-external wiggly segments used in $D^+$,  
 ~\cref{coro:equil_cone_epsilon} implies that $f^- - f^+$ can be rewritten as a linear combination of rows of $\Meps(P)^T$ with all coefficients nonnegative except perhaps at the wiggly segments in $\Ematrix_{D^+}(P)$. We let $D'$ be such an expression and we have have:
 \[
